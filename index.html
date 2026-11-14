@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio Bíblico Interactivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2b2a28;--mut:#6b675f;--acc:#8a3b2e;--gold:#b8892f;--line:#e6dfd3;
+--pen:#7a5c3e;--his:#4f6d7a;--poe:#7b5e8b;--pma:#a04b3a;--pme:#c27b4a;--eva:#3d7a5a;--hch:#2f6f8f;--pau:#3b5998;--gen:#6a7f3a;--apo:#8a3b5e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#3a2a22,#6e3a2c);color:#fff;padding:22px 20px 0}
+header h1{font-family:Lora,serif;margin:0 0 4px;font-size:1.6rem}
+header p{margin:0 0 14px;opacity:.85;font-size:.95rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:#f3e6d8;padding:10px 14px;font:600 .9rem Inter;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--acc)}
+main{max-width:1050px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font-family:Lora,serif;color:var(--acc);margin:.2em 0 .5em}
+h3{font-family:Lora,serif;margin:1.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ref{color:var(--acc);font-weight:600;white-space:nowrap}
+.mut{color:var(--mut);font-size:.9rem}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.75rem;color:#fff;margin:2px}
+/* timeline */
+.story{display:flex;gap:0;flex-wrap:wrap;margin:10px 0}
+.step{flex:1 1 160px;text-align:center;padding:14px 8px;position:relative;color:#fff;border-radius:10px;margin:4px}
+.step b{display:block;font-family:Lora,serif;font-size:1.15rem}
+.step span{font-size:.82rem;opacity:.95}
+/* books */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.bk{border:0;border-radius:8px;color:#fff;padding:8px 4px;font:600 .8rem Inter;cursor:pointer;min-height:48px}
+.bk small{display:block;font-weight:400;opacity:.85;font-size:.7rem}
+.legend{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 14px}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 16px;width:min(100%,640px);text-align:center}
+.node.alt{border-color:var(--gold)}
+.node h4{margin:0 0 4px;font-family:Lora,serif}
+.arrow{width:2px;height:22px;background:var(--acc);position:relative}
+.arrow:after{content:"";position:absolute;bottom:-6px;left:-5px;border:6px solid transparent;border-top-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.chip{background:#f4ece0;border-radius:8px;padding:6px 10px;font-size:.83rem;cursor:pointer;border:1px solid var(--line)}
+.chip:hover{background:#ecdcc6}
+.detail{background:#fff8ec;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin-top:10px;display:none}
+/* method */
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mstep{border-radius:12px;padding:16px;color:#fff}
+.mstep h4{margin:0 0 6px;font-family:Lora,serif;font-size:1.2rem}
+.mstep ul{margin:0;padding-left:18px;font-size:.9rem}
+/* games */
+.gbtn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 .9rem Inter;cursor:pointer;margin:4px}
+.gbtn.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font:500 .95rem Inter;cursor:pointer}
+.opt.ok{background:#e3f3e8;border-color:#3d7a5a}.opt.bad{background:#fbe5e1;border-color:#a04b3a}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--gold);transition:width .3s}
+.pool button{margin:4px}
+.slot{display:inline-block;min-width:70px;padding:6px 10px;margin:3px;border-radius:6px;background:#f4ece0;border:1px dashed var(--gold);font-size:.85rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 Estudio Bíblico Interactivo</h1>
+  <p>Comprender la Biblia: su estructura, a Jesucristo como tema central y el propósito de Dios para el hombre.</p>
+  <nav id="nav">
+    <button data-s="panorama" class="on">Panorama</button>
+    <button data-s="cristo">Jesucristo, tema central</button>
+    <button data-s="libros">Los 66 libros</button>
+    <button data-s="idiomas">Idiomas y palabras</button>
+    <button data-s="juan">Estudios por libro</button>
+    <button data-s="metodo">Cómo estudiar</button>
+    <button data-s="juegos">Juegos</button>
+    <button data-s="progreso">Mi progreso</button>
+  </nav>
+</header>
+<main>
+
+<!-- PANORAMA -->
+<section id="panorama" class="on">
+  <h2>La gran historia de la Biblia</h2>
+  <p>La Biblia es una biblioteca de 66 libros (canon protestante) escrita a lo largo de siglos, pero con un solo hilo: Dios crea, el hombre se aparta, Dios redime por medio de Jesucristo y al final restaura todas las cosas.</p>
+  <div class="story">
+    <div class="step" style="background:#4f6d7a"><b>1. Creación</b><span>Dios crea todo bueno y al hombre a su imagen<br><span class="ref" style="color:#fff">Gn 1–2</span></span></div>
+    <div class="step" style="background:#7a5c3e"><b>2. Caída</b><span>El pecado rompe la relación con Dios<br><span class="ref" style="color:#fff">Gn 3</span></span></div>
+    <div class="step" style="background:#a04b3a"><b>3. Promesa</b><span>Dios elige un pueblo y anuncia un Redentor<br><span class="ref" style="color:#fff">Gn 12 · Is 53</span></span></div>
+    <div class="step" style="background:#3d7a5a"><b>4. Redención</b><span>Jesucristo vive, muere y resucita<br><span class="ref" style="color:#fff">Evangelios</span></span></div>
+    <div class="step" style="background:#3b5998"><b>5. Iglesia</b><span>El mensaje se extiende a todas las naciones<br><span class="ref" style="color:#fff">Hch · Epístolas</span></span></div>
+    <div class="step" style="background:#8a3b5e"><b>6. Restauración</b><span>Cielo nuevo y tierra nueva<br><span class="ref" style="color:#fff">Ap 21–22</span></span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Antiguo Testamento · 39 libros</h3>
+      <p class="mut">Creación, el pueblo de Israel, la ley, los profetas y la espera del Mesías.</p>
+      <div id="atSum"></div></div>
+    <div class="card"><h3>Nuevo Testamento · 27 libros</h3>
+      <p class="mut">La vida de Jesús, el nacimiento de la Iglesia, las cartas y la esperanza futura.</p>
+      <div id="ntSum"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 El propósito de Dios para el hombre</h3>
+    <div class="grid">
+      <div><b>Conocerle</b><br><span class="mut">La vida eterna es conocer a Dios y a Jesucristo.</span> <span class="ref">Jn 17:3</span></div>
+      <div><b>Reflejar su imagen</b><br><span class="mut">Fuimos creados a imagen de Dios.</span> <span class="ref">Gn 1:27</span></div>
+      <div><b>Reconciliarnos con Él</b><br><span class="mut">Dios reconcilia al mundo consigo en Cristo.</span> <span class="ref">2 Co 5:18-19</span></div>
+      <div><b>Amar a Dios y al prójimo</b><br><span class="mut">El gran mandamiento.</span> <span class="ref">Mt 22:37-39</span></div>
+      <div><b>Ser transformados</b><br><span class="mut">Ser hechos conformes a la imagen de su Hijo.</span> <span class="ref">Ro 8:29</span></div>
+      <div><b>Hacer discípulos</b><br><span class="mut">Compartir el mensaje con todas las naciones.</span> <span class="ref">Mt 28:19-20</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISTO -->
+<section id="cristo">
+  <h2>Jesucristo: el hilo que une toda la Biblia</h2>
+  <p>Jesús mismo enseñó que las Escrituras hablan de Él <span class="ref">Lc 24:27, 44</span> · <span class="ref">Jn 5:39</span>. Toca cada etapa para ver ejemplos.</p>
+  <div class="flow" id="cristoFlow"></div>
+</section>
+
+<!-- LIBROS -->
+<section id="libros">
+  <h2>Mapa de los 66 libros</h2>
+  <p class="mut">Colores por grupo. Toca un libro para ver su grupo y número de capítulos.</p>
+  <div class="legend" id="legend"></div>
+  <h3>Antiguo Testamento</h3><div class="books" id="booksAT"></div>
+  <h3>Nuevo Testamento</h3><div class="books" id="booksNT"></div>
+  <div class="card mut">Libros con estudio completo: Génesis, Marcos, Juan, Romanos, Tito, Hebreos y Santiago (toca el libro). Iremos agregando más.</div>
+</section>
+
+<!-- IDIOMAS -->
+<section id="idiomas">
+  <h2>¿En qué idiomas se escribió la Biblia?</h2>
+  <div class="grid">
+    <div class="card" style="border-top:5px solid var(--pen)"><h3>Hebreo</h3><p>Casi todo el Antiguo Testamento.</p><p class="mut">Se escribe de derecha a izquierda; el texto original no tenía vocales escritas.</p></div>
+    <div class="card" style="border-top:5px solid var(--poe)"><h3>Arameo</h3><p>Pequeñas partes del AT: <span class="ref">Dn 2:4b–7:28</span>, <span class="ref">Esd 4:8–6:18</span>, <span class="ref">Esd 7:12-26</span>, <span class="ref">Jer 10:11</span>.</p><p class="mut">Era la lengua común en tiempos de Jesús; algunas palabras suyas quedaron en arameo, como “Talita cumi” <span class="ref">Mr 5:41</span>.</p></div>
+    <div class="card" style="border-top:5px solid var(--eva)"><h3>Griego koiné</h3><p>Todo el Nuevo Testamento.</p><p class="mut">El griego “común” del mundo mediterráneo, entendible por muchos pueblos.</p></div>
+  </div>
+  <h3>Significado de palabras clave</h3>
+  <p class="mut">Toca una tarjeta para ver su origen.</p>
+  <div class="grid" id="words"></div>
+</section>
+
+<!-- JUAN -->
+<section id="juan">
+  <h2>Estudios por libro</h2>
+  <div id="studyTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
+  <div id="study"></div>
+</section>
+
+<!-- PROGRESO -->
+<section id="progreso">
+  <h2>Mi progreso</h2>
+  <p class="mut">Se guarda solo en este navegador/dispositivo.</p>
+  <div id="prog"></div>
+  <button class="gbtn sec" onclick="resetProg()">Borrar mi progreso</button> <span id="resetMsg" class="mut"></span>
+</section>
+
+<!-- METODO -->
+<section id="metodo">
+  <h2>Cómo leer, estudiar, aplicar y compartir</h2>
+  <div class="method">
+    <div class="mstep" style="background:#4f6d7a"><h4>1. Leer</h4><ul><li>Ora antes de empezar.</li><li>Lee el pasaje completo, sin apuro.</li><li>Un capítulo diario es un buen ritmo.</li></ul></div>
+    <div class="mstep" style="background:#7b5e8b"><h4>2. Observar</h4><ul><li>¿Quién? ¿Qué? ¿Dónde? ¿Cuándo?</li><li>Palabras que se repiten.</li><li>Mandatos, promesas, advertencias.</li></ul></div>
+    <div class="mstep" style="background:#a04b3a"><h4>3. Interpretar</h4><ul><li>¿Qué significó para los primeros lectores?</li><li>Lee el contexto (antes y después).</li><li>¿Qué enseña sobre Dios y sobre Cristo?</li></ul></div>
+    <div class="mstep" style="background:#3d7a5a"><h4>4. Aplicar</h4><ul><li>¿Qué debo creer, cambiar o hacer?</li><li>Una acción concreta para hoy.</li><li>Conviértelo en oración.</li></ul></div>
+    <div class="mstep" style="background:#b8892f"><h4>5. Compartir</h4><ul><li>Cuenta a alguien lo que aprendiste.</li><li>Usa tu propia experiencia.</li><li>Escucha más de lo que hablas.</li></ul></div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Mi diario de estudio</h3>
+    <p class="mut">Se guarda solo en este navegador.</p>
+    <label>Pasaje: <input id="dPas" style="border:1px solid var(--line);border-radius:6px;padding:6px" placeholder="Ej. Juan 3:1-21"></label>
+    <p><b>Observo:</b><textarea id="dObs"></textarea></p>
+    <p><b>Entiendo:</b><textarea id="dInt"></textarea></p>
+    <p><b>Aplico hoy:</b><textarea id="dApl"></textarea></p>
+    <p><b>Compartiré con:</b><textarea id="dCom"></textarea></p>
+    <button class="gbtn" onclick="saveDiary()">Guardar</button> <span id="dMsg" class="mut"></span>
+  </div>
+</section>
+
+<!-- JUEGOS -->
+<section id="juegos">
+  <h2>Juegos</h2>
+  <div class="grid">
+    <div class="card"><h3>❓ Trivia por libro</h3><p class="mut">10 preguntas de cada libro estudiado.</p><div id="quizBtns"></div></div>
+    <div class="card"><h3>🔢 Ordena los libros</h3><p class="mut">Toca los libros en el orden correcto.</p><button class="gbtn" onclick="startOrder()">Jugar</button></div>
+    <div class="card"><h3>⚖️ ¿AT o NT?</h3><p class="mut">¿A qué Testamento pertenece? 15 rondas.</p><button class="gbtn" onclick="startTest()">Jugar</button></div>
+    <div class="card"><h3>🧠 Memoria</h3><p class="mut">Encuentra las parejas: palabra y significado, o “Yo soy” y su cita.</p><button class="gbtn" onclick="startMem('w')">Palabras</button><button class="gbtn" onclick="startMem('y')">“Yo soy”</button></div>
+    <div class="card"><h3>🔤 Ahorcado bíblico</h3><p class="mut">Adivina la palabra con una pista.</p><button class="gbtn" onclick="startHang()">Jugar</button></div>
+    <div class="card"><h3>🕵️ ¿Quién soy?</h3><p class="mut">Adivina el personaje bíblico por la pista.</p><button class="gbtn" onclick="startWho()">Jugar</button></div>
+  </div>
+  <div class="card" id="game" style="display:none"></div>
+</section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="card" id="modalBody"></div></div>
+
+<script>
+const G={pen:["Pentateuco","--pen"],his:["Históricos","--his"],poe:["Poéticos","--poe"],pma:["Profetas mayores","--pma"],pme:["Profetas menores","--pme"],eva:["Evangelios","--eva"],hch:["Historia (Iglesia)","--hch"],pau:["Cartas de Pablo","--pau"],gen:["Cartas generales","--gen"],apo:["Profecía","--apo"]};
+const AT=[["Génesis",50,"pen"],["Éxodo",40,"pen"],["Levítico",27,"pen"],["Números",36,"pen"],["Deuteronomio",34,"pen"],["Josué",24,"his"],["Jueces",21,"his"],["Rut",4,"his"],["1 Samuel",31,"his"],["2 Samuel",24,"his"],["1 Reyes",22,"his"],["2 Reyes",25,"his"],["1 Crónicas",29,"his"],["2 Crónicas",36,"his"],["Esdras",10,"his"],["Nehemías",13,"his"],["Ester",10,"his"],["Job",42,"poe"],["Salmos",150,"poe"],["Proverbios",31,"poe"],["Eclesiastés",12,"poe"],["Cantares",8,"poe"],["Isaías",66,"pma"],["Jeremías",52,"pma"],["Lamentaciones",5,"pma"],["Ezequiel",48,"pma"],["Daniel",12,"pma"],["Oseas",14,"pme"],["Joel",3,"pme"],["Amós",9,"pme"],["Abdías",1,"pme"],["Jonás",4,"pme"],["Miqueas",7,"pme"],["Nahúm",3,"pme"],["Habacuc",3,"pme"],["Sofonías",3,"pme"],["Hageo",2,"pme"],["Zacarías",14,"pme"],["Malaquías",4,"pme"]];
+const NT=[["Mateo",28,"eva"],["Marcos",16,"eva"],["Lucas",24,"eva"],["Juan",21,"eva"],["Hechos",28,"hch"],["Romanos",16,"pau"],["1 Corintios",16,"pau"],["2 Corintios",13,"pau"],["Gálatas",6,"pau"],["Efesios",6,"pau"],["Filipenses",4,"pau"],["Colosenses",4,"pau"],["1 Tesalonicenses",5,"pau"],["2 Tesalonicenses",3,"pau"],["1 Timoteo",6,"pau"],["2 Timoteo",4,"pau"],["Tito",3,"pau"],["Filemón",1,"pau"],["Hebreos",13,"gen"],["Santiago",5,"gen"],["1 Pedro",5,"gen"],["2 Pedro",3,"gen"],["1 Juan",5,"gen"],["2 Juan",1,"gen"],["3 Juan",1,"gen"],["Judas",1,"gen"],["Apocalipsis",22,"apo"]];
+const col=g=>`var(${G[g][1]})`;
+const $=id=>document.getElementById(id);
+
+// nav
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+function show(s){document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===s));document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));try{history.replaceState(null,'','#'+s)}catch(e){}}
+if(location.hash&&$(location.hash.slice(1)))show(location.hash.slice(1));
+
+// summaries
+function sum(list){const c={};list.forEach(b=>c[b[2]]=(c[b[2]]||0)+1);return Object.entries(c).map(([g,n])=>`<span class="tag" style="background:${col(g)}">${G[g][0]} · ${n}</span>`).join('')}
+$('atSum').innerHTML=sum(AT);$('ntSum').innerHTML=sum(NT);
+$('legend').innerHTML=Object.keys(G).map(g=>`<span class="tag" style="background:${col(g)}">${G[g][0]}</span>`).join('');
+function books(list,el,t){$(el).innerHTML=list.map((b,i)=>`<button class="bk" style="background:${col(b[2])}" onclick="bookInfo('${t}',${i})">${b[0]}<small>${b[1]} cap.</small></button>`).join('')}
+books(AT,'booksAT','AT');books(NT,'booksNT','NT');
+function modal(h){$('modalBody').innerHTML=h+'<p><button class="gbtn sec" onclick="$(\'modal\').style.display=\'none\'">Cerrar</button></p>';$('modal').style.display='flex'}
+function bookInfo(t,i){const b=(t==='AT'?AT:NT)[i];modal(`<h3 style="margin-top:0">${b[0]}</h3><p><span class="tag" style="background:${col(b[2])}">${G[b[2]][0]}</span> ${t==='AT'?'Antiguo':'Nuevo'} Testamento · libro ${i+1+(t==='NT'?39:0)} de 66 · ${b[1]} capítulo${b[1]>1?'s':''}</p><p class="mut">Idioma original: ${t==='NT'?'griego':'hebreo'+(['Daniel','Esdras','Jeremías'].includes(b[0])?' y arameo':'')}</p>${ETI[b[0]]?`<p><b>Nombre:</b> ${ETI[b[0]]}</p>`:''}${ST[b[0]]?`<button class="gbtn" onclick="$('modal').style.display='none';openStudy('${b[0]}')">Ver estudio de ${b[0]}</button>`:'<p class="mut">Estudio detallado próximamente.</p>'}`)}
+
+// palabras
+const W=[
+ ["Biblia","Griego","biblía","“Libros” (plural). Viene de Biblos, ciudad fenicia famosa por el papiro."],
+ ["Testamento","Hebreo / Griego","berit / diathḗkē","“Pacto” o “alianza”. Antiguo y Nuevo Pacto entre Dios y su pueblo."],
+ ["Jesús","Hebreo","Yeshúa","“Yahveh salva”.","Mt 1:21"],
+ ["Cristo / Mesías","Griego / Hebreo","Christós / Mashíaj","“Ungido”: el escogido por Dios como Rey y Salvador."],
+ ["Emanuel","Hebreo","Immanu-El","“Dios con nosotros”.","Mt 1:23"],
+ ["Verbo","Griego","lógos","“Palabra”, “razón”. Juan llama así a Jesús.","Jn 1:1"],
+ ["Evangelio","Griego","euangélion","“Buena noticia”."],
+ ["Iglesia","Griego","ekklēsía","“Asamblea”, los “llamados fuera” para reunirse."],
+ ["Apóstol","Griego","apóstolos","“Enviado”."],
+ ["Pecado","Hebreo / Griego","jatá / hamartía","“Errar el blanco”: no alcanzar el propósito de Dios."],
+ ["Gracia","Griego","cháris","“Favor”, “regalo” inmerecido."],
+ ["Fe","Griego","pístis","“Confianza”, “fidelidad”."],
+ ["Amor","Griego","agápē","Amor que se entrega por el bien del otro.","1 Co 13"],
+ ["Paz","Hebreo","shalom","Más que ausencia de conflicto: plenitud, bienestar completo."],
+ ["Amén","Hebreo","amén","“Así sea”, “es firme, verdadero”."],
+ ["Aleluya","Hebreo","hallelu-Yah","“Alaben a Yah (Dios)”."]
+];
+$('words').innerHTML=W.map((w,i)=>`<div class="card" style="cursor:pointer;margin:0" onclick="wordInfo(${i})"><b style="font-family:Lora,serif;font-size:1.1rem">${w[0]}</b><br><span class="mut">${w[1]}: <i>${w[2]}</i></span></div>`).join('');
+function wordInfo(i){const w=W[i];modal(`<h3 style="margin-top:0">${w[0]}</h3><p><b>${w[1]}:</b> <i>${w[2]}</i></p><p>${w[3]}</p>${w[4]?`<p>Ver <span class="ref">${w[4]}</span></p>`:''}`)}
+const ETI={"Génesis":"Griego: “origen”, “principio”.","Éxodo":"Griego: “salida” (de Egipto).","Levítico":"Latín/griego: relativo a los levitas (sacerdocio y culto).","Números":"Por los censos del pueblo.","Deuteronomio":"Griego: “segunda ley” (repetición de la ley).","Salmos":"Griego psalmoí: cantos acompañados con instrumento de cuerda.","Eclesiastés":"Del hebreo Qohélet: “el que convoca a la asamblea”, “predicador”.","Hechos":"Los hechos de los apóstoles.","Apocalipsis":"Griego apokálypsis: “revelación”, “quitar el velo”."};
+
+// Cristo flow
+const CR=[
+ ["La promesa","Tras la caída, Dios anuncia que la descendencia de la mujer vencería a la serpiente.",[["Gn 3:15","Primera promesa del Redentor"],["Gn 12:3","En Abraham serán benditas todas las familias"]]],
+ ["Figuras y símbolos","Personas, objetos y eventos que anticipan a Cristo.",[["Gn 22","Isaac y el cordero provisto"],["Éx 12","El cordero de la Pascua"],["Nm 21:8-9","La serpiente de bronce (ver Jn 3:14)"]]],
+ ["Profecías","Los profetas describen al Mesías siglos antes.",[["Is 7:14","Nacido de una virgen"],["Mi 5:2","Nacería en Belén"],["Is 53","El siervo sufriente"],["Sal 22","Descripción de su sufrimiento"]]],
+ ["Cumplimiento","Jesús nace, vive, muere y resucita.",[["Mt 1:22-23","Cumplimiento de Is 7:14"],["Lc 24:44","Todo lo escrito de Él se cumple"],["1 Co 15:3-4","Murió, fue sepultado y resucitó"]]],
+ ["Explicación","Las cartas explican quién es Cristo y lo que hizo.",[["Col 1:15-20","Cristo, centro de la creación y reconciliación"],["He 1:1-3","Dios nos ha hablado por el Hijo"]]],
+ ["Consumación","Cristo reina y hace nuevas todas las cosas.",[["Ap 21:5","Yo hago nuevas todas las cosas"],["Ap 22:13","El Alfa y la Omega"]]]
+];
+$('cristoFlow').innerHTML=CR.map((c,i)=>`${i?'<div class="arrow"></div>':''}<div class="node ${i%2?'alt':''}"><h4>${c[0]}</h4><div class="mut">${c[1]}</div><div class="chips">${c[2].map(r=>`<span class="chip"><span class="ref">${r[0]}</span> — ${r[1]}</span>`).join('')}</div></div>`).join('');
+
+// ===== ESTUDIOS =====
+const SIG=[["Agua en vino","Jn 2:1-11","En una boda en Caná. Primera señal: manifiesta su gloria."],["Sana al hijo del oficial","Jn 4:46-54","Sana a distancia, solo con su palabra."],["Sana al paralítico","Jn 5:1-15","En el estanque de Betesda, tras 38 años de enfermedad."],["Alimenta a 5,000","Jn 6:1-14","Con cinco panes y dos peces. Lleva a: “Yo soy el pan de vida”."],["Camina sobre el agua","Jn 6:16-21","Se presenta a los discípulos en la tormenta."],["Sana al ciego de nacimiento","Jn 9:1-7","Lleva a: “Yo soy la luz del mundo”."],["Resucita a Lázaro","Jn 11:1-44","Lleva a: “Yo soy la resurrección y la vida”."]];
+const YO=[["El pan de vida","Jn 6:35"],["La luz del mundo","Jn 8:12"],["La puerta","Jn 10:9"],["El buen pastor","Jn 10:11"],["La resurrección y la vida","Jn 11:25"],["El camino, la verdad y la vida","Jn 14:6"],["La vid verdadera","Jn 15:5"]];
+const ch=(t,ref,d)=>({t,ref,d});
+const ST={
+"Génesis":{caps:50,grupo:"Pentateuco",prop:"Mostrar el origen de todo: la creación, la entrada del pecado y el inicio del plan de Dios para salvar por medio de una familia elegida.",propRef:"Gn 12:1-3",tema:"Los comienzos y la promesa de Dios.",
+ flow:[
+  ["Creación","1 – 2","Dios crea todo bueno; el ser humano, a su imagen.",[ch("Creación en 6 días","Gn 1","Dios ordena y llena el mundo; al séptimo día reposa."),ch("A imagen de Dios","Gn 1:27","Varón y mujer, creados con dignidad y propósito.")]],
+  ["Caída","3 – 5","El pecado entra y rompe la relación con Dios y entre las personas.",[ch("La desobediencia","Gn 3:1-7","Adán y Eva comen del árbol prohibido."),ch("Primera promesa","Gn 3:15","La descendencia de la mujer herirá a la serpiente."),ch("Caín y Abel","Gn 4:1-16","El pecado crece: el primer homicidio.")]],
+  ["Diluvio","6 – 9","Juicio sobre la maldad y salvación de Noé y su familia.",[ch("El arca","Gn 6:14-22","Noé obedece y construye el arca."),ch("El arcoíris","Gn 9:12-17","Señal del pacto de Dios con la tierra.")]],
+  ["Babel","10 – 11","El orgullo humano y la dispersión de las naciones.",[ch("La torre","Gn 11:1-9","Dios confunde las lenguas.")]],
+  ["Abraham","12 – 25","Dios llama a Abraham y promete bendecir por él a todas las familias.",[ch("El llamado","Gn 12:1-3","Sal de tu tierra… en ti serán benditas todas las familias."),ch("Le fue contado por justicia","Gn 15:6","Abraham creyó a Dios (ver Ro 4:3)."),ch("El sacrificio de Isaac","Gn 22","Dios provee el cordero.")]],
+  ["Isaac y Jacob","25 – 36","La promesa pasa de generación en generación.",[ch("Esaú y Jacob","Gn 25:19-34","Esaú vende su primogenitura."),ch("Jacob se llama Israel","Gn 32:28","Después de luchar con el ángel.")]],
+  ["José","37 – 50","De vendido como esclavo a gobernador de Egipto; Dios usa el mal para bien.",[ch("Vendido por sus hermanos","Gn 37:28","Por veinte piezas de plata."),ch("Gobernador de Egipto","Gn 41:41","Faraón lo pone sobre toda la tierra."),ch("Perdón","Gn 45:4-15","José perdona a sus hermanos."),ch("Dios lo encaminó a bien","Gn 50:20","Lo que ellos pensaron para mal.")]]
+ ],
+ cristo:[["La simiente prometida","Vencerá a la serpiente.","Gn 3:15"],["Bendición a las naciones","Cumplida en Cristo, descendiente de Abraham.","Gá 3:8, 16"],["El cordero provisto","Dios provee el sacrificio.","Gn 22:8"],["Melquisedec","Rey y sacerdote, figura de Cristo.","Gn 14:18; He 7"]],
+ apl:[["🪞","Mi identidad","Tengo valor porque fui creado a imagen de Dios.","Gn 1:27"],["🤝","Confiar en sus promesas","Como Abraham, creer aunque no vea todo.","Gn 15:6"],["🌱","Dios saca bien del mal","Mis dificultades no son la última palabra.","Gn 50:20"],["🕊️","Perdonar","Como José con sus hermanos.","Gn 45:4-15"]],
+ preg:["¿Qué nos dice Génesis 1:27 sobre el valor de cada persona?","¿En qué se parece la historia de José a alguna dificultad que hemos vivido?","¿Qué promesa de Dios nos cuesta creer hoy, como a Abraham?"],
+ quiz:[["¿Qué creó Dios el primer día?",["La luz","Los animales","El sol","El hombre"],"Gn 1:3-5"],["¿A imagen de quién fue creado el ser humano?",["De Dios","De los ángeles","De Adán","De la tierra"],"Gn 1:27"],["¿Quién construyó el arca?",["Noé","Abraham","Moisés","Set"],"Gn 6:14"],["¿Qué señal dio Dios después del diluvio?",["El arcoíris","Una estrella","Una paloma","Una nube"],"Gn 9:13"],["¿Dónde se confundieron las lenguas?",["Babel","Ur","Egipto","Canaán"],"Gn 11:9"],["¿Qué nuevo nombre recibió Abram?",["Abraham","Israel","Isaac","Abimelec"],"Gn 17:5"],["¿A qué hijo iba a ofrecer Abraham?",["Isaac","Ismael","Jacob","José"],"Gn 22:2"],["¿Qué nuevo nombre recibió Jacob?",["Israel","Judá","Esaú","Efraín"],"Gn 32:28"],["¿Por cuánto vendieron a José sus hermanos?",["Veinte piezas de plata","Treinta piezas de plata","Un plato de guiso","Diez camellos"],"Gn 37:28"],["¿En qué país llegó José a gobernar?",["Egipto","Babilonia","Canaán","Asiria"],"Gn 41:41"]]},
+
+"Marcos":{caps:16,grupo:"Evangelios",prop:"Presentar a Jesús, el Hijo de Dios, como el Siervo que vino a servir y a dar su vida en rescate por muchos.",propRef:"Mr 10:45",tema:"Jesús, el Siervo en acción. Es el Evangelio más breve y usa mucho la palabra “enseguida”.",
+ flow:[
+  ["Preparación","1:1-13","Juan el Bautista, el bautismo y la tentación de Jesús.",[ch("Principio del evangelio","Mr 1:1","De Jesucristo, Hijo de Dios."),ch("Bautismo","Mr 1:9-11","Tú eres mi Hijo amado.")]],
+  ["Ministerio en Galilea","1:14 – 8:26","Enseña, sana, llama discípulos y muestra su autoridad.",[ch("Llama a pescadores","Mr 1:16-20","Os haré pescadores de hombres."),ch("Ora de madrugada","Mr 1:35","Se retira a un lugar desierto a orar."),ch("Calma la tormenta","Mr 4:35-41","Aun el viento y el mar le obedecen."),ch("Alimenta a 5,000","Mr 6:30-44","Con cinco panes y dos peces.")]],
+  ["Punto de giro","8:27-30","Pedro confiesa: “Tú eres el Cristo”.",[ch("La confesión","Mr 8:29","Pedro reconoce quién es Jesús.")]],
+  ["Camino a Jerusalén","8:31 – 10:52","Jesús anuncia su muerte y enseña qué es seguirle.",[ch("Tomar la cruz","Mr 8:34","Niéguese a sí mismo y sígame."),ch("Anuncios de su pasión","Mr 8:31; 9:31; 10:33-34","Tres veces anuncia que morirá y resucitará."),ch("Vino a servir","Mr 10:45","Versículo clave del libro."),ch("Bartimeo","Mr 10:46-52","El ciego de Jericó recibe la vista.")]],
+  ["Última semana","11 – 15","Entrada a Jerusalén, enseñanzas, última cena, cruz.",[ch("Entrada triunfal","Mr 11:1-11","Hosanna al que viene en el nombre del Señor."),ch("La ofrenda de la viuda","Mr 12:41-44","Dio todo lo que tenía."),ch("Getsemaní","Mr 14:32-42","No lo que yo quiero, sino lo que tú."),ch("El centurión","Mr 15:39","Verdaderamente este hombre era Hijo de Dios.")]],
+  ["Resurrección","16","La tumba vacía: ¡Ha resucitado!",[ch("La tumba vacía","Mr 16:1-8","No está aquí, ha resucitado.")]]
+ ],
+ cristo:[["Hijo de Dios","Al inicio y en boca del centurión.","Mr 1:1; 15:39"],["Siervo","Vino a servir y dar su vida.","Mr 10:45"],["Señor de la creación","Calma el viento y el mar.","Mr 4:41"],["Vencedor de la muerte","Resucita al tercer día.","Mr 16:6"]],
+ apl:[["🙌","Servir","Grandeza es servir a los demás.","Mr 10:43-45"],["⛵","Fe en la tormenta","Llevar mis miedos a Jesús.","Mr 4:35-41"],["✝️","Seguirle","Negarme a mí mismo cada día.","Mr 8:34"],["🌅","Orar","Apartar un momento a solas con Dios.","Mr 1:35"]],
+ preg:["¿Cómo podemos servir esta semana a alguien en casa o en el trabajo?","¿Qué “tormenta” estamos viviendo y cómo nos ayuda Marcos 4:35-41?","Si Jesús nos preguntara “¿quién decís que soy?”, ¿qué responderíamos?"],
+ quiz:[["¿Quién bautizó a Jesús?",["Juan el Bautista","Pedro","Andrés","Elías"],"Mr 1:9"],["¿Qué calmó Jesús desde la barca?",["Una tormenta","Una multitud","Un incendio","Una pelea"],"Mr 4:39"],["¿Qué respondió Pedro cuando Jesús preguntó quién era Él?",["Tú eres el Cristo","Tú eres Elías","Tú eres un profeta","Tú eres Juan"],"Mr 8:29"],["¿Cómo se llamaba el ciego de Jericó?",["Bartimeo","Lázaro","Zaqueo","Nicodemo"],"Mr 10:46"],["¿Qué dijo el centurión al ver morir a Jesús?",["Verdaderamente era Hijo de Dios","Era un buen maestro","Era un profeta","No conozco a este hombre"],"Mr 15:39"],["¿Qué ofrenda elogió Jesús?",["La de la viuda pobre","La de los ricos","La de los fariseos","La de Pedro"],"Mr 12:41-44"],["¿Dónde oró Jesús antes de ser arrestado?",["Getsemaní","El templo","Betania","Galilea"],"Mr 14:32"],["Según Mr 10:45, ¿para qué vino el Hijo del Hombre?",["Para servir y dar su vida","Para ser servido","Para gobernar Roma","Para juzgar al mundo"],"Mr 10:45"],["¿A quién soltó Pilato en lugar de Jesús?",["Barrabás","Judas","Simón","Pedro"],"Mr 15:15"],["¿Cuántos panes había al alimentar a los 5,000?",["Cinco","Siete","Doce","Dos"],"Mr 6:38"]]},
+
+"Juan":{caps:21,grupo:"Evangelios",prop:"Que creamos que Jesús es el Cristo, el Hijo de Dios, y creyendo tengamos vida en su nombre.",propRef:"Jn 20:30-31",tema:"Jesús, el Verbo hecho carne, da vida eterna.",
+ flow:[
+  ["Prólogo","1:1-18","El Verbo eterno, Dios, se hace carne.",[ch("El Verbo era Dios","Jn 1:1",""),ch("Se hizo carne","Jn 1:14","")]],
+  ["El libro de las señales","1:19 – 12:50","Ministerio público: 7 señales que muestran quién es Jesús.",SIG.map((s,i)=>ch((i+1)+". "+s[0],s[1],s[2]))],
+  ["Los 7 “Yo soy”","a lo largo del libro","Jesús revela su identidad con imágenes de la vida diaria.",YO.map(y=>ch("Yo soy "+y[0].toLowerCase(),y[1],""))],
+  ["El libro de la gloria","13 – 17","Última cena: lava los pies, enseña sobre el Espíritu, ora por los suyos.",[ch("Lava los pies","Jn 13:1-17","Ejemplo de humildad."),ch("Un mandamiento nuevo","Jn 13:34-35","Que os améis unos a otros."),ch("Oración por los suyos","Jn 17","")]],
+  ["Pasión y resurrección","18 – 20","Arresto, juicio, crucifixión, tumba vacía y apariciones.",[ch("Consumado es","Jn 19:30",""),ch("Tomás","Jn 20:24-29","¡Señor mío, y Dios mío!")]],
+  ["Epílogo","21","Restauración de Pedro: “Apacienta mis ovejas”.",[ch("¿Me amas?","Jn 21:15-17","Tres preguntas, tres respuestas.")]]
+ ],
+ cristo:[["Divinidad","El Verbo era Dios.","Jn 1:1"],["Encarnación","El Verbo se hizo carne.","Jn 1:14"],["Cordero de Dios","Quita el pecado del mundo.","Jn 1:29"],["Amor de Dios","Dios dio a su Hijo.","Jn 3:16"]],
+ apl:[["🍞","Pan de vida","Busco en Cristo lo que realmente me sacia.","Jn 6:35"],["💡","Luz","Llevo mis decisiones a la luz de su Palabra.","Jn 8:12"],["🍇","Vid","Permanezco en Él cada día para dar fruto.","Jn 15:5"],["🤝","Amor","Amo a otros como Él me amó.","Jn 13:34-35"]],
+ preg:["¿Cuál de los “Yo soy” necesitamos más en esta etapa de la familia?","¿Qué señal de Jesús nos impacta más y por qué?","¿Cómo podemos “lavarnos los pies” unos a otros en casa?"],
+ quiz:[["¿Cuál fue la primera señal de Jesús en Juan?",["Convertir agua en vino","Caminar sobre el agua","Resucitar a Lázaro","Sanar a un ciego"],"Jn 2:1-11"],["¿En qué lugar ocurrió esa primera señal?",["Caná","Betania","Jerusalén","Nazaret"],"Jn 2:1"],["Completa: “Yo soy el pan de…”",["vida","cielo","Belén","trigo"],"Jn 6:35"],["¿A quién resucitó Jesús en Juan 11?",["Lázaro","Jairo","Pedro","Nicodemo"],"Jn 11:43-44"],["¿Quién visitó a Jesús de noche?",["Nicodemo","Zaqueo","Tomás","Pilato"],"Jn 3:1-2"],["¿Cómo llama Juan el Bautista a Jesús?",["El Cordero de Dios","El Hijo de David","El Rabí","El Profeta"],"Jn 1:29"],["¿Cuántas señales principales suelen contarse en Juan?",["7","3","12","10"],"Jn 2–11"],["¿Qué hizo Jesús con sus discípulos en Juan 13?",["Les lavó los pies","Los envió a predicar","Pescó con ellos","Los bautizó"],"Jn 13:5"],["¿Qué discípulo dudó hasta ver a Jesús resucitado?",["Tomás","Juan","Andrés","Felipe"],"Jn 20:24-28"],["¿Para qué se escribió el libro de Juan?",["Para que creamos y tengamos vida","Para dar la genealogía de Jesús","Para narrar la historia de Israel","Para dar leyes del templo"],"Jn 20:31"]]},
+
+"Romanos":{caps:16,grupo:"Cartas de Pablo",prop:"Explicar el evangelio: todos pecaron, y Dios justifica por la fe en Jesucristo; esa gracia transforma la vida.",propRef:"Ro 1:16-17",tema:"La justicia de Dios que se recibe por fe.",
+ flow:[
+  ["Introducción","1:1-17","Pablo saluda y presenta el tema: el evangelio es poder de Dios.",[ch("No me avergüenzo","Ro 1:16","Poder de Dios para salvación.")]],
+  ["El problema: el pecado","1:18 – 3:20","Todos, judíos y no judíos, necesitan a Dios.",[ch("Todos pecaron","Ro 3:23","Y están destituidos de la gloria de Dios.")]],
+  ["La solución: justificación por fe","3:21 – 5:21","Dios declara justo al que cree en Jesús.",[ch("Por gracia","Ro 3:24","Gratuitamente por su gracia."),ch("El ejemplo de Abraham","Ro 4:3","Creyó y le fue contado por justicia."),ch("Paz con Dios","Ro 5:1",""),ch("Siendo aún pecadores","Ro 5:8","Dios muestra su amor.")]],
+  ["Vida nueva: santificación","6 – 8","Libres del pecado, guiados por el Espíritu.",[ch("La paga y la dádiva","Ro 6:23","Muerte vs. vida eterna."),ch("Ninguna condenación","Ro 8:1",""),ch("Todo ayuda a bien","Ro 8:28",""),ch("Nada nos separa","Ro 8:38-39","Del amor de Dios en Cristo.")]],
+  ["Israel en el plan de Dios","9 – 11","La fidelidad de Dios a sus promesas.",[ch("Confesar y creer","Ro 10:9-10",""),ch("Todo el que invoque","Ro 10:13","")]],
+  ["Vida práctica","12 – 15","Cómo vivir el evangelio cada día.",[ch("Sacrificio vivo","Ro 12:1",""),ch("Renovar la mente","Ro 12:2","No os conforméis a este siglo."),ch("Paz con todos","Ro 12:18",""),ch("El amor cumple la ley","Ro 13:8-10","")]],
+  ["Saludos","16","Pablo saluda a muchos colaboradores.",[]]
+ ],
+ cristo:[["Justicia de Dios","Recibida por la fe en Él.","Ro 3:22"],["Murió por nosotros","Siendo aún pecadores.","Ro 5:8"],["Nuevo Adán","Por uno vino el pecado; por Cristo, la gracia.","Ro 5:17-19"],["Señor","Confesarle como Señor salva.","Ro 10:9"]],
+ apl:[["🧠","Renovar la mente","Revisar qué ideas guían mis decisiones.","Ro 12:2"],["🛡️","Seguridad","Nada me separa del amor de Dios.","Ro 8:38-39"],["☮️","Paz","En lo que dependa de mí, estar en paz con todos.","Ro 12:18"],["📣","Compartir","El “camino de Romanos” para explicar el evangelio.","Ro 3:23; 6:23; 5:8; 10:9"]],
+ preg:["¿Por qué es buena noticia que la salvación sea por gracia y no por méritos?","¿Qué área de nuestra mente necesita ser “renovada” según Romanos 12:2?","¿A quién podríamos explicarle el “camino de Romanos” esta semana?"],
+ quiz:[["¿De qué no se avergüenza Pablo?",["Del evangelio","De la ley","De Roma","De su pasado"],"Ro 1:16"],["Según Ro 3:23, ¿cuántos pecaron?",["Todos","Solo los gentiles","Solo los judíos","Unos pocos"],"Ro 3:23"],["La paga del pecado es…",["muerte","tristeza","pobreza","enfermedad"],"Ro 6:23"],["La dádiva de Dios es…",["vida eterna","riqueza","sabiduría","fama"],"Ro 6:23"],["¿Cuándo mostró Dios su amor por nosotros?",["Siendo aún pecadores","Cuando fuimos buenos","Cuando oramos","Cuando obedecimos la ley"],"Ro 5:8"],["Ninguna condenación hay para…",["los que están en Cristo Jesús","los que cumplen la ley","los sacerdotes","los judíos"],"Ro 8:1"],["Todas las cosas ayudan a bien a…",["los que aman a Dios","los ricos","los sabios","todos sin excepción"],"Ro 8:28"],["Presentad vuestros cuerpos en…",["sacrificio vivo","ofrenda de oro","ayuno","silencio"],"Ro 12:1"],["“No os conforméis a…”",["este siglo","la ley","la iglesia","la familia"],"Ro 12:2"],["¿Quién escribió Romanos?",["Pablo","Pedro","Juan","Santiago"],"Ro 1:1"]]}
+};
+ST["Tito"]={caps:3,grupo:"Cartas de Pablo (pastorales)",prop:"Instruir a Tito para poner en orden la iglesia en Creta: establecer líderes, enseñar sana doctrina y animar a una vida de buenas obras.",propRef:"Tit 1:5",tema:"La sana doctrina produce una vida transformada.",
+ flow:[
+  ["Saludo","1:1-4","Pablo, siervo y apóstol, escribe a Tito, su “verdadero hijo en la común fe”.",[ch("Saludo","Tit 1:1-4","")]],
+  ["Líderes de la iglesia","1:5-9","Requisitos para los ancianos: carácter probado en la familia y en la vida.",[ch("Poner en orden","Tit 1:5","Establecer ancianos en cada ciudad."),ch("Irreprensible","Tit 1:6-9","Requisitos del anciano.")]],
+  ["Falsos maestros","1:10-16","Advertencia contra quienes enseñan error y niegan a Dios con sus hechos.",[ch("Profesan conocer a Dios","Tit 1:16","Pero con los hechos lo niegan.")]],
+  ["Conducta por grupos","2:1-10","Cómo vivir según la sana doctrina: ancianos, ancianas, mujeres jóvenes, jóvenes y siervos.",[ch("Sana doctrina","Tit 2:1",""),ch("Ejemplo","Tit 2:7","Preséntate tú en todo como ejemplo de buenas obras.")]],
+  ["La gracia que enseña","2:11-15","La gracia de Dios salva y también enseña a vivir.",[ch("La gracia se ha manifestado","Tit 2:11-12","Enseñándonos a vivir sobria, justa y piadosamente."),ch("La esperanza","Tit 2:13","Nuestro gran Dios y Salvador Jesucristo."),ch("Celosos de buenas obras","Tit 2:14","")]],
+  ["Buenas obras en la sociedad","3:1-8","Ser buenos ciudadanos, porque Dios nos salvó por misericordia.",[ch("No por obras","Tit 3:5","Por su misericordia, por la regeneración y renovación en el Espíritu Santo."),ch("Justificados por su gracia","Tit 3:7","")]],
+  ["Instrucciones finales","3:9-15","Evitar discusiones vanas y ocuparse en buenas obras.",[ch("Evitar contiendas","Tit 3:9",""),ch("Ocuparse en buenas obras","Tit 3:14","")]]
+ ],
+ cristo:[["Gran Dios y Salvador","Nuestra esperanza bienaventurada.","Tit 2:13"],["Se dio a sí mismo","Para redimirnos de toda iniquidad.","Tit 2:14"],["Salvador por misericordia","No por nuestras obras.","Tit 3:4-6"]],
+ apl:[["👣","Ser ejemplo","Mi conducta enseña tanto como mis palabras.","Tit 2:7"],["🏠","Fe en casa","Vivir la fe en la familia y en cada etapa de la vida.","Tit 2:1-10"],["🛠️","Buenas obras","Buscar una forma concreta de servir esta semana.","Tit 3:14"],["🗣️","Evitar contiendas","No perder tiempo en discusiones inútiles.","Tit 3:9"]],
+ preg:["¿Por qué Pablo pone tanto énfasis en el carácter y no solo en las capacidades de los líderes?","Según Tito 2:11-12, ¿qué nos “enseña” la gracia? ¿Cómo se ve eso en casa?","¿Qué buena obra concreta podemos hacer como familia este mes?"],
+ quiz:[["¿En qué isla dejó Pablo a Tito?",["Creta","Chipre","Malta","Patmos"],"Tit 1:5"],["¿Para qué lo dejó allí?",["Para poner en orden y establecer ancianos","Para construir un templo","Para escribir un evangelio","Para viajar a Roma"],"Tit 1:5"],["¿Quién escribió la carta a Tito?",["Pablo","Pedro","Santiago","Juan"],"Tit 1:1"],["¿Qué se ha manifestado para salvación a todos los hombres?",["La gracia de Dios","La ley","La sabiduría","El templo"],"Tit 2:11"],["Dios nos salvó no por obras de justicia, sino por su…",["misericordia","ley","sabiduría","poder"],"Tit 3:5"],["¿Qué debía enseñar Tito?",["Lo que está de acuerdo con la sana doctrina","Filosofía griega","Las tradiciones de los ancianos","La circuncisión"],"Tit 2:1"],["Cristo quiso purificar un pueblo celoso de…",["buenas obras","riquezas","conocimiento","sacrificios"],"Tit 2:14"],["El anciano debe ser…",["irreprensible","rico","joven","famoso"],"Tit 1:6"],["La regeneración y renovación es por…",["el Espíritu Santo","la ley","los ángeles","los apóstoles"],"Tit 3:5"],["¿Cuántos capítulos tiene Tito?",["3","5","13","1"],"Tito"]]};
+
+ST["Hebreos"]={caps:13,grupo:"Cartas generales",prop:"Mostrar que Jesucristo es superior a todo (ángeles, Moisés, el sacerdocio y los sacrificios antiguos) y animar a no abandonar la fe.",propRef:"He 1:1-3; 12:1-2",tema:"Cristo es mejor: perseveremos en Él. El autor no se identifica; desde antiguo se ha debatido quién fue.",
+ flow:[
+  ["Superior a profetas y ángeles","1 – 2","Dios nos ha hablado por el Hijo, resplandor de su gloria.",[ch("Dios ha hablado por el Hijo","He 1:1-3",""),ch("Advertencia: no descuidar","He 2:1-4","Primera de varias advertencias del libro."),ch("Hecho semejante a sus hermanos","He 2:17","")]],
+  ["Superior a Moisés","3:1 – 4:13","Moisés fue fiel como siervo; Cristo, como Hijo. El reposo de Dios.",[ch("Cristo y Moisés","He 3:1-6",""),ch("No endurezcáis vuestros corazones","He 3:7-15",""),ch("La palabra de Dios es viva","He 4:12","Más cortante que espada de dos filos.")]],
+  ["Sumo sacerdote superior","4:14 – 7:28","Jesús, sacerdote según el orden de Melquisedec, nos comprende.",[ch("Tentado en todo, sin pecado","He 4:15",""),ch("Acerquémonos confiadamente","He 4:16","Al trono de la gracia."),ch("Orden de Melquisedec","He 5:6; 7","Un sacerdocio eterno.")]],
+  ["Mejor pacto y mejor sacrificio","8:1 – 10:18","El nuevo pacto y el sacrificio único de Cristo.",[ch("Un mejor pacto","He 8:6",""),ch("Su propia sangre","He 9:12","Entró una vez para siempre."),ch("Una vez para siempre","He 10:10","Santificados por la ofrenda de su cuerpo.")]],
+  ["Perseverar en la fe","10:19 – 12:29","Acercarse a Dios, congregarse y correr la carrera con los ojos en Jesús.",[ch("No dejando de congregarnos","He 10:24-25",""),ch("La galería de la fe","He 11","Abel, Noé, Abraham, Moisés, Rahab y muchos más."),ch("Qué es la fe","He 11:1",""),ch("Sin fe es imposible agradar a Dios","He 11:6",""),ch("Puestos los ojos en Jesús","He 12:1-2",""),ch("La disciplina del Padre","He 12:5-11","")]],
+  ["Exhortaciones finales","13","Amor fraternal, hospitalidad, contentamiento y fidelidad.",[ch("No te desampararé","He 13:5",""),ch("El mismo ayer, hoy y por los siglos","He 13:8","")]]
+ ],
+ cristo:[["Resplandor de la gloria de Dios","La imagen misma de su sustancia.","He 1:3"],["Sumo sacerdote compasivo","Se compadece de nuestras debilidades.","He 4:15"],["Sacrificio perfecto","Una vez para siempre.","He 10:10-14"],["Autor y consumador de la fe","Nuestra meta en la carrera.","He 12:2"]],
+ apl:[["🏃","Perseverar","Correr con paciencia, sin abandonar en tiempos difíciles.","He 12:1-2"],["🙏","Orar con confianza","Acercarme a Dios sabiendo que me comprende.","He 4:16"],["⛪","Congregarme","No aislarme: animarnos unos a otros.","He 10:24-25"],["😌","Contentamiento","Confiar en que Dios no me desampara.","He 13:5"]],
+ preg:["¿Qué personaje de Hebreos 11 nos inspira más y por qué?","¿Qué “pesos” nos impiden correr la carrera (He 12:1)?","¿Cómo nos consuela saber que Jesús fue tentado en todo pero sin pecado (He 4:15)?"],
+ quiz:[["¿Quién escribió Hebreos?",["No se sabe con certeza","Pedro","Juan","Santiago"],"He 1:1"],["Completa: “La fe es la certeza de lo que se…”",["espera","ve","oye","sabe"],"He 11:1"],["Sin fe es imposible…",["agradar a Dios","entrar al templo","ser sacerdote","cumplir la ley"],"He 11:6"],["Jesús es sacerdote según el orden de…",["Melquisedec","Aarón","Leví","Moisés"],"He 5:6"],["Jesucristo es el mismo…",["ayer, hoy y por los siglos","en el cielo y la tierra","para judíos y griegos","en la ley y los profetas"],"He 13:8"],["¿Qué capítulo es conocido como la “galería de la fe”?",["11","1","7","13"],"He 11"],["Corramos la carrera puestos los ojos en…",["Jesús","la meta","Moisés","el cielo"],"He 12:2"],["Jesús fue tentado en todo según nuestra semejanza, pero…",["sin pecado","sin dolor","sin temor","sin hablar"],"He 4:15"],["La palabra de Dios es viva, eficaz y más cortante que…",["toda espada de dos filos","una lanza","el fuego","una flecha"],"He 4:12"],["No dejando de…",["congregarnos","ayunar","viajar","trabajar"],"He 10:25"]]};
+
+ST["Santiago"]={caps:5,grupo:"Cartas generales",prop:"Enseñar que la fe verdadera se demuestra con obras: en las pruebas, en lo que hablamos, en cómo tratamos a otros y en la oración.",propRef:"Stg 1:22; 2:17",tema:"Una fe que se ve en la práctica. Escrita por Santiago, tradicionalmente identificado como el hermano del Señor y líder de la iglesia en Jerusalén.",
+ flow:[
+  ["Pruebas y tentaciones","1:1-18","Las pruebas producen paciencia; Dios da sabiduría y no tienta a nadie.",[ch("Gozo en las pruebas","Stg 1:2-4",""),ch("Pedir sabiduría","Stg 1:5",""),ch("Dios no tienta","Stg 1:13-15",""),ch("Toda buena dádiva","Stg 1:17","Desciende del Padre de las luces.")]],
+  ["Oír y hacer","1:19-27","No basta escuchar la Palabra: hay que practicarla.",[ch("Pronto para oír, tardo para hablar","Stg 1:19",""),ch("Hacedores de la palabra","Stg 1:22",""),ch("Religión pura","Stg 1:27","Visitar a huérfanos y viudas.")]],
+  ["Sin favoritismo","2:1-13","No hacer acepción de personas entre ricos y pobres.",[ch("No hacer acepción de personas","Stg 2:1-4",""),ch("La ley real","Stg 2:8","Amarás a tu prójimo como a ti mismo.")]],
+  ["Fe y obras","2:14-26","La fe sin obras está muerta.",[ch("Fe muerta","Stg 2:17",""),ch("Abraham","Stg 2:21-23",""),ch("Rahab","Stg 2:25","")]],
+  ["La lengua","3:1-12","Pequeña pero poderosa: freno, timón y fuego.",[ch("Freno y timón","Stg 3:3-5",""),ch("Un fuego","Stg 3:6",""),ch("Bendición y maldición","Stg 3:9-10","")]],
+  ["Sabiduría de lo alto","3:13-18","La sabiduría de Dios es pura, pacífica y llena de misericordia.",[ch("La sabiduría de lo alto","Stg 3:17","")]],
+  ["Humildad ante Dios","4","Conflictos, orgullo y planes sin contar con Dios.",[ch("Someteos a Dios","Stg 4:7","Resistid al diablo, y huirá de vosotros."),ch("Acercaos a Dios","Stg 4:8",""),ch("La vida es neblina","Stg 4:14",""),ch("Si el Señor quiere","Stg 4:15","")]],
+  ["Paciencia y oración","5","Advertencia a los ricos, paciencia como el labrador y el poder de la oración.",[ch("Paciencia del labrador","Stg 5:7-8",""),ch("La paciencia de Job","Stg 5:11",""),ch("La oración del justo","Stg 5:16","Puede mucho."),ch("Elías","Stg 5:17-18","Oró y no llovió.")]]
+ ],
+ cristo:[["Señor de la gloria","Nuestra fe es en Él.","Stg 2:1"],["Su venida","Motivo de paciencia.","Stg 5:7-8"],["Eco de sus enseñanzas","Santiago refleja el Sermón del Monte, p. ej. sobre no jurar.","Stg 5:12; Mt 5:34-37"]],
+ apl:[["👂","Escuchar más","Pronto para oír, tardo para hablar y para enojarme.","Stg 1:19"],["🔥","Cuidar mi lengua","Usar mis palabras para bendecir.","Stg 3:9-10"],["🤲","Fe con obras","Ayudar a alguien que lo necesita, no solo desearle bien.","Stg 2:15-17"],["📅","Planear con Dios","Decir “si el Señor quiere” y vivirlo.","Stg 4:15"]],
+ preg:["¿En qué situación reciente nos costó ser “tardos para airarnos”?","¿Cómo se ve en nuestra familia una fe “con obras”?","¿Qué palabras deberíamos dejar de usar y cuáles empezar a usar en casa (Stg 3)?"],
+ quiz:[["¿Quién escribió esta carta?",["Santiago","Pablo","Pedro","Judas"],"Stg 1:1"],["Cuando caigan en pruebas, tenedlo por sumo…",["gozo","dolor","castigo","misterio"],"Stg 1:2"],["Si alguno tiene falta de sabiduría…",["pídala a Dios","estúdiela","búsquela en los sabios","espérela"],"Stg 1:5"],["Sed hacedores de la palabra, y no tan solamente…",["oidores","lectores","maestros","jueces"],"Stg 1:22"],["La fe sin obras es…",["muerta","débil","nueva","secreta"],"Stg 2:17"],["¿Qué pequeño miembro se compara con un fuego?",["La lengua","El ojo","La mano","El pie"],"Stg 3:6"],["Resistid al diablo, y…",["huirá de vosotros","os vencerá","se esconderá","os tentará"],"Stg 4:7"],["¿Con qué compara Santiago nuestra vida?",["Con una neblina","Con una roca","Con un río","Con un árbol"],"Stg 4:14"],["La oración eficaz del justo…",["puede mucho","es larga","es secreta","es solo para pastores"],"Stg 5:16"],["¿Qué profeta oró para que no lloviera?",["Elías","Eliseo","Isaías","Jonás"],"Stg 5:17"]]};
+
+const ORDER=["Génesis","Marcos","Juan","Romanos","Tito","Hebreos","Santiago"];
+let cur="Juan";
+
+// progreso
+const PK='progresoBiblico';
+let P={read:{},done:{},best:{}};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+function saveP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}}
+function best(k,v){if(!(P.best[k]>=v)){P.best[k]=v;saveP()}}
+
+function renderTabs(){$('studyTabs').innerHTML=ORDER.map(b=>`<button class="gbtn ${b===cur?'':'sec'}" onclick="openStudy('${b}')">${b}${P.done[b]?' ✓':''}</button>`).join('')}
+function openStudy(b){cur=b;show('juan');renderTabs();renderStudy()}
+function renderStudy(){const s=ST[cur],abbr=cur;const read=P.read[cur]||[];
+ $('study').innerHTML=`
+ <div class="card"><h3 style="margin-top:0">${cur}</h3><b>Propósito:</b> ${s.prop} <span class="ref">${s.propRef}</span><br><span class="mut">${s.caps} capítulos · ${s.grupo} · Tema: ${s.tema}</span></div>
+ <h3>Flujograma</h3><p class="mut">Toca cada etapa para ver sus pasajes clave.</p>
+ <div class="flow">${s.flow.map((n,i)=>`${i?'<div class="arrow"></div>':''}<div class="node ${i%2?'alt':''}" style="cursor:pointer" onclick="toggleNode(${i})"><h4>${n[0]} <span class="ref">${n[1]}</span></h4><div class="mut">${n[2]}</div><div class="chips" id="nc${i}" style="display:none">${n[3].map((c,j)=>`<span class="chip" onclick="event.stopPropagation();chipInfo(${i},${j})"><b>${c.t}</b> <span class="ref">${c.ref}</span></span>`).join('')}</div></div>`).join('')}</div>
+ <div class="detail" id="stDetail"></div>
+ <h3>Cristo en ${cur}</h3><div class="grid">${s.cristo.map(c=>`<div class="card" style="margin:0"><b>${c[0]}</b><br><span class="mut">${c[1]}</span> <span class="ref">${c[2]}</span></div>`).join('')}</div>
+ <h3>Aplicación a la vida diaria</h3><div class="grid">${s.apl.map(a=>`<label class="card" style="margin:0;cursor:pointer"><input type="checkbox" ${P['apl_'+cur+a[1]]?'checked':''} onchange="P['apl_${cur}${a[1]}']=this.checked;saveP()"> ${a[0]} <b>${a[1]}:</b> ${a[2]} <span class="ref">${a[3]}</span><br><span class="mut" style="font-size:.78rem">Marca cuando lo hayas puesto en práctica</span></label>`).join('')}</div>
+ <h3>💬 Para conversar en familia o grupo</h3><div class="card"><ol style="margin:0;padding-left:20px">${s.preg.map(p=>`<li style="margin:6px 0">${p}</li>`).join('')}</ol></div>
+ <h3>📖 Plan de lectura</h3><div class="card"><p class="mut" style="margin-top:0">Marca los capítulos que vas leyendo: <b id="rc">${read.length}</b>/${s.caps}</p><div class="bar"><div id="rb" style="width:${read.length/s.caps*100}%"></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:4px">${Array.from({length:s.caps},(_,i)=>i+1).map(n=>`<button class="chap" data-n="${n}" onclick="toggleCh(${n},this)" style="width:38px;height:34px;border-radius:6px;border:1px solid var(--line);cursor:pointer;font:600 .8rem Inter;background:${read.includes(n)?'var(--eva)':'#fff'};color:${read.includes(n)?'#fff':'inherit'}">${n}</button>`).join('')}</div></div>
+ <div style="margin:14px 0"><button class="gbtn" onclick="show('juegos');startQuiz('${cur}')">❓ Trivia de ${cur}</button><button class="gbtn ${P.done[cur]?'':'sec'}" onclick="P.done['${cur}']=!P.done['${cur}'];saveP();renderTabs();renderStudy()">${P.done[cur]?'✓ Estudio completado':'Marcar estudio como completado'}</button></div>`}
+function toggleNode(i){const e=$('nc'+i);e.style.display=e.style.display==='none'?'flex':'none'}
+function chipInfo(i,j){const c=ST[cur].flow[i][3][j],d=$('stDetail');d.style.display='block';d.innerHTML=`<b>${c.t}</b> <span class="ref">${c.ref}</span>${c.d?'<br>'+c.d:''}<br><span class="mut">Lee el pasaje y pregúntate: ¿qué enseña sobre Dios? ¿qué me pide hoy?</span>`;d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function toggleCh(n,el){const r=P.read[cur]=P.read[cur]||[];const k=r.indexOf(n);if(k>=0)r.splice(k,1);else r.push(n);saveP();const on=k<0;el.style.background=on?'var(--eva)':'#fff';el.style.color=on?'#fff':'inherit';$('rc').textContent=r.length;$('rb').style.width=r.length/ST[cur].caps*100+'%'}
+renderTabs();renderStudy();
+
+// progreso tab
+function renderProg(){const tot=ORDER.reduce((a,b)=>a+ST[b].caps,0),rd=ORDER.reduce((a,b)=>a+(P.read[b]||[]).length,0);
+ const names={quiz:'Trivia',order:'Ordena',test:'¿AT o NT?',mem:'Memoria',hang:'Ahorcado',who:'¿Quién soy?'};
+ $('prog').innerHTML=`<div class="grid">${ORDER.map(b=>{const r=(P.read[b]||[]).length;return`<div class="card" style="margin:0;cursor:pointer" onclick="openStudy('${b}')"><b>${b}</b> ${P.done[b]?'✓':''}<div class="bar"><div style="width:${r/ST[b].caps*100}%"></div></div><span class="mut">${r}/${ST[b].caps} capítulos leídos</span></div>`}).join('')}</div>
+ <div class="card"><b>Total leído:</b> ${rd}/${tot} capítulos de los libros estudiados · <b>Estudios completados:</b> ${ORDER.filter(b=>P.done[b]).length}/${ORDER.length}</div>
+ <div class="card"><h3 style="margin-top:0">🏆 Mejores puntajes</h3>${Object.keys(P.best).length?Object.entries(P.best).map(([k,v])=>{const [g,b]=k.split(':');return`<div>${names[g]||g}${b?' — '+b:''}: <b>${v}</b></div>`}).join(''):'<span class="mut">Aún no hay puntajes. ¡Ve a Juegos!</span>'}</div>`}
+function resetProg(){if($('resetMsg').dataset.c){P={read:{},done:{},best:{}};saveP();$('resetMsg').textContent='Progreso borrado.';$('resetMsg').dataset.c='';renderProg();renderTabs();renderStudy()}else{$('resetMsg').textContent='Toca otra vez para confirmar.';$('resetMsg').dataset.c='1'}}
+document.querySelector('[data-s="progreso"]').addEventListener('click',renderProg);
+if(location.hash==='#progreso')renderProg();
+
+// ===== JUEGOS =====
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gameOpen=()=>{$('game').style.display='block';$('game').scrollIntoView({behavior:'smooth'})};
+$('quizBtns').innerHTML=ORDER.map(b=>`<button class="gbtn" onclick="startQuiz('${b}')">${b}</button>`).join('');
+let q={};
+function startQuiz(b){q={b,i:0,s:0,list:shuffle(ST[b].quiz)};gameOpen();drawQ()}
+function drawQ(){const g=$('game');if(q.i>=q.list.length){best('quiz:'+q.b,q.s);g.innerHTML=`<h3>${q.b}: ${q.s}/${q.list.length}</h3><p>${q.s>=8?'¡Excelente! 🎉':q.s>=5?'¡Bien! Sigue estudiando.':'Repasa el flujograma e inténtalo otra vez.'}</p><button class="gbtn" onclick="startQuiz('${q.b}')">Otra vez</button><button class="gbtn sec" onclick="openStudy('${q.b}')">Ir al estudio</button>`;return}
+ const [p,o,r]=q.list[q.i];const opts=shuffle(o.map((t,k)=>({t,ok:k===0})));q.opts=opts;q.done=0;q.ref=r;
+ g.innerHTML=`<div class="mut">${q.b} · Pregunta ${q.i+1} de ${q.list.length} · Puntos: ${q.s}</div><div class="bar"><div style="width:${q.i/q.list.length*100}%"></div></div><h3>${p}</h3>${opts.map((x,k)=>`<button class="opt" onclick="ansQ(${k},this)">${x.t}</button>`).join('')}<div id="qfb"></div>`}
+function ansQ(k,el){if(q.done)return;q.done=1;const btns=document.querySelectorAll('#game .opt');q.opts.forEach((x,i)=>{if(x.ok)btns[i].classList.add('ok')});if(q.opts[k].ok)q.s++;else el.classList.add('bad');
+ $('qfb').innerHTML=`<p class="mut">Referencia: <span class="ref">${q.ref}</span></p><button class="gbtn" onclick="q.i++;drawQ()">Siguiente</button>`}
+
+// Memoria
+let m={};
+function startMem(type){const src=type==='w'?shuffle(W).slice(0,6).map(w=>[w[0],w[3].split('.')[0].replace(/[“”]/g,'')]):shuffle(YO).slice(0,6).map(y=>['Yo soy '+y[0].toLowerCase(),y[1]]);
+ const cards=shuffle(src.flatMap((p,i)=>[{id:i,t:p[0]},{id:i,t:p[1]}]));m={type,cards,open:[],found:[],moves:0};gameOpen();drawM()}
+function drawM(){const g=$('game');const fin=m.found.length===m.cards.length;
+ g.innerHTML=`<h3>🧠 Memoria ${m.type==='w'?'— palabras':'— “Yo soy”'}</h3><p class="mut">Intentos: ${m.moves}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">${m.cards.map((c,i)=>{const up=m.open.includes(i)||m.found.includes(i);return`<button onclick="flipM(${i})" style="min-height:80px;border-radius:10px;border:1px solid var(--line);font:600 .82rem Inter;cursor:pointer;padding:6px;background:${m.found.includes(i)?'#e3f3e8':up?'#fff8ec':'var(--acc)'};color:${up?'var(--ink)':'#fff'}">${up?c.t:'📖'}</button>`}).join('')}</div>
+ ${fin?`<p>¡Completado en ${m.moves} intentos! 🎉</p><button class="gbtn" onclick="startMem('${m.type}')">Otra vez</button>`:''}`}
+function flipM(i){if(m.lock||m.open.includes(i)||m.found.includes(i))return;m.open.push(i);if(m.open.length===2){m.moves++;const [a,b]=m.open;if(m.cards[a].id===m.cards[b].id){m.found.push(a,b);m.open=[];if(m.found.length===m.cards.length)best('mem',Math.max(0,20-m.moves))}else{m.lock=1;drawM();setTimeout(()=>{m.open=[];m.lock=0;drawM()},900);return}}drawM()}
+
+// Ahorcado
+const HW=[["ABRAHAM","Padre de la fe (Gn 12)"],["MOISES","Guio al pueblo fuera de Egipto"],["JERUSALEN","Ciudad donde Jesús fue crucificado"],["EVANGELIO","Significa “buena noticia”"],["BELEN","Ciudad donde nació Jesús (Mi 5:2)"],["GALILEA","Región donde Jesús hizo gran parte de su ministerio"],["APOSTOL","Significa “enviado”"],["NAZARET","Pueblo donde creció Jesús"],["PENTECOSTES","Fiesta en que vino el Espíritu Santo (Hch 2)"],["RESURRECCION","Jesús venció a la muerte"],["EMANUEL","“Dios con nosotros”"],["GETSEMANI","Huerto donde oró Jesús antes de su arresto"],["GENESIS","Primer libro de la Biblia"],["APOCALIPSIS","Significa “revelación”"],["ALELUYA","“Alaben a Dios”"]];
+let h={};
+function startHang(){const w=HW[Math.floor(Math.random()*HW.length)];h={w:w[0],hint:w[1],g:[],err:0};gameOpen();drawH()}
+function drawH(){const g=$('game');const win=[...h.w].every(c=>h.g.includes(c)),lose=h.err>=6;
+ if(win){P.best.hang=(P.best.hang||0)+1;saveP()}
+ g.innerHTML=`<h3>🔤 Ahorcado bíblico</h3><p><b>Pista:</b> ${h.hint}</p><p class="mut">Errores: ${h.err}/6 ${'❤️'.repeat(6-h.err)}</p>
+ <div style="font:700 1.6rem Lora;letter-spacing:.3em;margin:12px 0">${[...h.w].map(c=>h.g.includes(c)||lose?c:'_').join('')}</div>
+ ${win?'<p>¡Correcto! 🎉</p>':lose?`<p>La palabra era <b>${h.w}</b>.</p>`:''}
+ ${win||lose?'<button class="gbtn" onclick="startHang()">Otra palabra</button>':`<div>${[...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].map(c=>`<button onclick="guessH('${c}')" ${h.g.includes(c)?'disabled':''} style="width:36px;height:36px;margin:2px;border-radius:6px;border:1px solid var(--line);font:600 .9rem Inter;cursor:pointer;background:${h.g.includes(c)?(h.w.includes(c)?'#e3f3e8':'#fbe5e1'):'#fff'}">${c}</button>`).join('')}</div>`}`}
+function guessH(c){if(h.g.includes(c))return;h.g.push(c);if(!h.w.includes(c))h.err++;drawH()}
+
+// ¿Quién soy?
+const WHO=[["Construí un arca por orden de Dios.","Noé","Gn 6:14-22"],["Fui vendido por mis hermanos y llegué a gobernar Egipto.","José","Gn 37; 41"],["Guie al pueblo de Israel fuera de Egipto.","Moisés","Éx 3; 14"],["Derroté a Goliat con una honda y una piedra.","David","1 S 17"],["Fui tragado por un gran pez.","Jonás","Jon 1:17"],["Fui echado al foso de los leones.","Daniel","Dn 6"],["Negué tres veces a Jesús.","Pedro","Mr 14:66-72"],["Bauticé a Jesús en el Jordán.","Juan el Bautista","Mr 1:9"],["Me subí a un árbol para ver a Jesús.","Zaqueo","Lc 19:1-10"],["Perseguía a la iglesia y me convertí camino a Damasco.","Pablo","Hch 9:1-19"],["Tuve un hijo, Isaac, siendo ya anciana.","Sara","Gn 21:1-3"],["Dije: “tu pueblo será mi pueblo, y tu Dios mi Dios”.","Rut","Rt 1:16"],["Fui reina e intercedí ante el rey por mi pueblo.","Ester","Est 4 – 7"],["Dudé hasta ver las heridas de Jesús resucitado.","Tomás","Jn 20:24-29"],["Jesús me resucitó después de cuatro días en la tumba.","Lázaro","Jn 11:39-44"],["Visité a Jesús de noche y me habló de nacer de nuevo.","Nicodemo","Jn 3:1-8"]];
+let w={};
+function startWho(){w={list:shuffle(WHO).slice(0,10),i:0,s:0};gameOpen();drawW()}
+function drawW(){const g=$('game');if(w.i>=w.list.length){best('who',w.s);g.innerHTML=`<h3>¿Quién soy? — ${w.s}/10</h3><button class="gbtn" onclick="startWho()">Otra vez</button>`;return}
+ const [cl,ans,r]=w.list[w.i];const opts=shuffle([ans,...shuffle(WHO.map(x=>x[1]).filter(n=>n!==ans)).slice(0,3)]);w.opts=opts;w.done=0;
+ g.innerHTML=`<div class="mut">Ronda ${w.i+1} de 10 · Puntos: ${w.s}</div><div class="bar"><div style="width:${w.i*10}%"></div></div><h3>🕵️ “${cl}”</h3>${opts.map((o,k)=>`<button class="opt" onclick="ansW(${k},this)">${o}</button>`).join('')}<div id="wfb"></div>`}
+function ansW(k,el){if(w.done)return;w.done=1;const [,ans,r]=w.list[w.i];const btns=document.querySelectorAll('#game .opt');w.opts.forEach((o,i)=>{if(o===ans)btns[i].classList.add('ok')});if(w.opts[k]===ans)w.s++;else el.classList.add('bad');
+ $('wfb').innerHTML=`<p class="mut">Referencia: <span class="ref">${r}</span></p><button class="gbtn" onclick="w.i++;drawW()">Siguiente</button>`}
+
+const SETS=[["Pentateuco",AT.slice(0,5)],["Evangelios + Hechos",NT.slice(0,5)],["Profetas mayores",AT.slice(22,27)],["Primeras cartas de Pablo",NT.slice(5,11)],["Poéticos",AT.slice(17,22)]];
+let o={};
+function startOrder(){const s=SETS[Math.floor(Math.random()*SETS.length)];o={name:s[0],ans:s[1].map(b=>b[0]),got:[],err:0};$('game').style.display='block';drawO();$('game').scrollIntoView({behavior:'smooth'})}
+function drawO(){const g=$('game');const done=o.got.length===o.ans.length;
+ g.innerHTML=`<h3>Ordena: ${o.name}</h3><div>${o.ans.map((_,i)=>`<span class="slot">${o.got[i]||(i+1)}</span>`).join('')}</div>
+ ${done?`${(best('order',Math.max(0,10-o.err)),'')}<p>¡Completado! Errores: ${o.err} ${o.err===0?'🎉':''}</p><button class="gbtn" onclick="startOrder()">Otro grupo</button>`:`<p class="mut">Toca el siguiente libro. Errores: ${o.err}</p><div class="pool">${shuffle(o.ans.filter(b=>!o.got.includes(b))).map(b=>`<button class="gbtn sec" onclick="pickO('${b}')">${b}</button>`).join('')}</div>`}`}
+function pickO(b){if(b===o.ans[o.got.length])o.got.push(b);else o.err++;drawO()}
+
+let t={};
+function startTest(){const all=AT.map(b=>[b[0],'AT']).concat(NT.map(b=>[b[0],'NT']));t={list:shuffle(all).slice(0,15),i:0,s:0};$('game').style.display='block';drawT();$('game').scrollIntoView({behavior:'smooth'})}
+function drawT(){const g=$('game');if(t.i>=t.list.length){best('test',t.s);g.innerHTML=`<h3>Resultado: ${t.s}/15</h3><button class="gbtn" onclick="startTest()">Otra vez</button>`;return}
+ g.innerHTML=`<div class="mut">Ronda ${t.i+1} de 15 · Puntos: ${t.s}</div><div class="bar"><div style="width:${t.i/15*100}%"></div></div><h3 style="text-align:center;font-size:1.6rem">${t.list[t.i][0]}</h3><div style="text-align:center"><button class="gbtn" onclick="ansT('AT')">Antiguo T.</button><button class="gbtn" onclick="ansT('NT')">Nuevo T.</button></div><p id="tfb" style="text-align:center"></p>`}
+function ansT(a){if(t.lock)return;t.lock=1;const ok=a===t.list[t.i][1];if(ok)t.s++;$('tfb').innerHTML=ok?'✅ ¡Correcto!':`❌ Es del ${t.list[t.i][1]==='AT'?'Antiguo':'Nuevo'} Testamento`;setTimeout(()=>{t.lock=0;t.i++;drawT()},900)}
+</script>
+</body>
+</html>
