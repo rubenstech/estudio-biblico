@@ -77,6 +77,43 @@ h3{font-family:Lora,serif;margin:1.2em 0 .4em}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .modal .card{max-width:420px;width:100%}
 textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+
+/* ===== Taller de Prédicas ===== */
+.tp-note{background:#fff8ec;border-left:4px solid var(--gold)}
+.tp-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.tp-row{display:flex;flex-wrap:wrap;gap:10px}
+.tp-row label{flex:1;min-width:120px}
+#taller label{display:block;font-size:.85rem;font-weight:600;color:var(--mut);margin:6px 0}
+#taller input:not([type=file]),#taller select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:8px;font:400 .95rem Inter;color:var(--ink);background:#fff}
+#taller textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.tp-texto{background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;max-height:260px;overflow:auto;font-family:Lora,serif;line-height:1.7}
+.tp-texto sup{color:var(--acc);font-family:Inter;font-weight:600;font-size:.7rem;margin-right:3px}
+.tp-sec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+.tp-sec h4{margin:0 0 2px;font-family:Lora,serif;color:var(--acc)}
+.tp-sec .hint{font-size:.8rem;color:var(--mut);margin-bottom:4px}
+.tp-sec textarea{min-height:80px}
+.tp-actions{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);z-index:2}
+.tp-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tp-st{font-size:.75rem;padding:2px 8px;border-radius:20px;color:#fff}
+.tp-st.Borrador{background:#9a8f80}.tp-st.Preparada{background:var(--gold)}.tp-st.Predicada{background:var(--eva)}
+.tp-mini{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:600 .8rem Inter;cursor:pointer;margin:2px;color:var(--ink)}
+.tp-mini:hover{background:#f4ece0}
+.tp-mini.del{color:#a04b3a}
+.tp-hl{background:#ffe9a8}
+/* ensayo */
+#ensayo{position:fixed;inset:0;background:#15110e;color:#f6efe4;z-index:20;display:none;flex-direction:column}
+#ensayo .bar-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#231b16;border-bottom:1px solid #3a2e26}
+#ensayo .clock{font:700 2rem Inter;font-variant-numeric:tabular-nums;min-width:120px}
+#ensayo .clock.warn{color:#f0b85a}#ensayo .clock.over{color:#ff7b6b}
+#ensayo .eb{background:#3a2e26;color:#f6efe4;border:0;border-radius:8px;padding:9px 13px;font:600 .9rem Inter;cursor:pointer}
+#ensayo .eb:hover{background:#4c3d33}
+#ensayo .body{flex:1;overflow:auto;padding:24px 6vw 40px}
+#ensayo .sname{font:600 1rem Inter;color:#d9a85a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+#ensayo .stext{font-family:Lora,serif;line-height:1.5;white-space:pre-wrap}
+#ensayo .prog{height:4px;background:#3a2e26}#ensayo .prog div{height:100%;background:#d9a85a;transition:width .3s}
+#ensayo .dots{display:flex;gap:6px;justify-content:center;padding:10px;flex-wrap:wrap}
+#ensayo .dots span{width:10px;height:10px;border-radius:50%;background:#4c3d33;cursor:pointer}
+#ensayo .dots span.on{background:#d9a85a}
 </style>
 </head>
 <body>
@@ -90,6 +127,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
     <button data-s="idiomas">Idiomas y palabras</button>
     <button data-s="juan">Estudios por libro</button>
     <button data-s="metodo">Cómo estudiar</button>
+    <button data-s="taller">🎤 Taller de Prédicas</button>
     <button data-s="juegos">Juegos</button>
     <button data-s="progreso">Mi progreso</button>
   </nav>
@@ -145,7 +183,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
   <div class="legend" id="legend"></div>
   <h3>Antiguo Testamento</h3><div class="books" id="booksAT"></div>
   <h3>Nuevo Testamento</h3><div class="books" id="booksNT"></div>
-  <div class="card mut">Libros con estudio completo: Génesis, Marcos, Juan, Romanos, Tito, Hebreos, Santiago, 1 y 2 Pedro, 1, 2 y 3 Juan, Judas y Apocalipsis (toca el libro). Iremos agregando más.</div>
+  <div class="card mut">Libros con estudio completo: Génesis, Proverbios, Marcos, Juan, Romanos, Tito, Hebreos, Santiago, 1 y 2 Pedro, 1, 2 y 3 Juan, Judas y Apocalipsis (toca el libro). Iremos agregando más.</div>
 </section>
 
 <!-- IDIOMAS -->
@@ -199,6 +237,119 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
   </div>
 </section>
 
+<!-- TALLER DE PREDICAS -->
+<section id="taller">
+  <h2>🎤 Taller de Prédicas</h2>
+  <div class="card tp-note">🙏 <b>La IA propone un borrador; el estudio, la oración y la voz son tuyos.</b> Usa lo que te sirva, corrige lo que no y escribe con tus palabras.</div>
+  <div class="tp-tabs" id="tpTabs">
+    <button class="gbtn" data-t="nueva">✍️ Preparar</button>
+    <button class="gbtn sec" data-t="mis">📚 Mis prédicas</button>
+    <button class="gbtn sec" data-t="banco">💡 Banco de ilustraciones</button>
+    <button class="gbtn sec" data-t="biblia">📖 Leer RV1909</button>
+  </div>
+
+  <!-- PREPARAR -->
+  <div id="tp-nueva" class="tp-pane">
+    <div class="card">
+      <h3 style="margin-top:0">1. Elige el pasaje</h3>
+      <div class="tp-row">
+        <label>Libro<select id="pLib"></select></label>
+        <label>Capítulo<select id="pCap"></select></label>
+        <label>Desde v.<select id="pV1"></select></label>
+        <label>Hasta v.<select id="pV2"></select></label>
+      </div>
+      <div id="pTexto" class="tp-texto"><span class="mut">Cargando la Biblia…</span></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">2. Datos de la prédica</h3>
+      <div class="tp-row">
+        <label style="flex:2">Título<input id="pTit" placeholder="Ej. El buen pastor me conoce"></label>
+        <label>Fecha<input id="pFec" type="date"></label>
+        <label>Duración (min)<input id="pDur" type="number" min="5" max="90" value="25"></label>
+      </div>
+      <div class="tp-row">
+        <label style="flex:2">Lugar / reunión<input id="pLug" placeholder="Ej. Culto dominical, grupo familiar"></label>
+        <label style="flex:2">Público<input id="pPub" placeholder="Ej. Familias, jóvenes, nuevos creyentes"></label>
+      </div>
+      <label>Enfoque o necesidad (opcional)<input id="pEnf" placeholder="Ej. Ansiedad, perdón, esperanza"></label>
+      <label>📝 Mi estudio y oración<textarea id="pEst" placeholder="Lo que Dios te mostró al leer, notas de contexto, preguntas, lo que oraste…"></textarea></label>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">3. Borrador con Claude (opcional)</h3>
+      <ol class="mut" style="margin:0 0 10px;padding-left:20px">
+        <li>Toca <b>Copiar instrucción</b> (incluye el pasaje, tus datos y tu estudio).</li>
+        <li>Pégala en Claude y copia su respuesta.</li>
+        <li>Pégala aquí abajo y toca <b>Repartir en secciones</b>.</li>
+      </ol>
+      <button class="gbtn" onclick="tpCopyPrompt()">📋 Copiar instrucción para Claude</button>
+      <a class="gbtn sec" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Abrir Claude ↗</a>
+      <span id="pCopyMsg" class="mut"></span>
+      <textarea id="pPaste" placeholder="Pega aquí el borrador que te dio Claude…" style="margin-top:8px"></textarea>
+      <button class="gbtn sec" onclick="tpSplit()">🧩 Repartir en secciones</button> <span id="pSplitMsg" class="mut"></span>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">4. Estructura</h3>
+      <div id="pSecs"></div>
+      <div id="pIlusSug"></div>
+    </div>
+
+    <div class="tp-actions">
+      <button class="gbtn" onclick="tpSave()">💾 Guardar</button>
+      <button class="gbtn sec" onclick="tpSave(true);tpRehearse(tpCur)">🎙️ Ensayar</button>
+      <button class="gbtn sec" onclick="tpNew()">➕ Nueva</button>
+      <span id="pSaveMsg" class="mut"></span>
+    </div>
+  </div>
+
+  <!-- MIS PREDICAS -->
+  <div id="tp-mis" class="tp-pane" style="display:none">
+    <div class="tp-row">
+      <label style="flex:2">Buscar<input id="mBus" placeholder="Título, pasaje, lugar…" oninput="tpList()"></label>
+      <label>Estado<select id="mEst" onchange="tpList()"><option value="">Todas</option><option>Borrador</option><option>Preparada</option><option>Predicada</option></select></label>
+    </div>
+    <div id="mList"></div>
+    <div class="card">
+      <h3 style="margin-top:0">🔒 Respaldo</h3>
+      <p class="mut" style="margin-top:0">Tus prédicas e ilustraciones se guardan solo en este dispositivo. Descarga un respaldo de vez en cuando, o úsalo para pasarlas a otro equipo.</p>
+      <button class="gbtn sec" onclick="tpExport()">⬇️ Descargar respaldo</button>
+      <label class="gbtn sec" style="display:inline-block;cursor:pointer">⬆️ Restaurar respaldo<input type="file" accept=".json" onchange="tpImport(this)" style="display:none"></label>
+      <span id="bkMsg" class="mut"></span>
+    </div>
+  </div>
+
+  <!-- BANCO -->
+  <div id="tp-banco" class="tp-pane" style="display:none">
+    <div class="card">
+      <h3 style="margin-top:0" id="iFormTit">Nueva ilustración</h3>
+      <label>Título<input id="iTit" placeholder="Ej. El niño que esperaba a su papá en el paradero"></label>
+      <label>Anécdota<textarea id="iTxt" placeholder="Cuéntala como la contarías en el púlpito…"></textarea></label>
+      <div class="tp-row">
+        <label style="flex:2">Temas (separados por coma)<input id="iTem" placeholder="fe, espera, familia"></label>
+        <label style="flex:2">Pasajes vinculados<input id="iPas" placeholder="Ej. Juan 10:11; Salmos 23"></label>
+      </div>
+      <button class="gbtn" onclick="ilSave()">💾 Guardar ilustración</button>
+      <button class="gbtn sec" onclick="ilClear()">Limpiar</button>
+      <span id="iMsg" class="mut"></span>
+    </div>
+    <label>Buscar<input id="iBus" placeholder="Palabra, tema o libro…" oninput="ilList()"></label>
+    <div id="iList"></div>
+  </div>
+
+  <!-- BIBLIA -->
+  <div id="tp-biblia" class="tp-pane" style="display:none">
+    <div class="tp-row">
+      <label>Libro<select id="bLib"></select></label>
+      <label>Capítulo<select id="bCap"></select></label>
+      <label style="flex:2">Buscar palabra<input id="bBus" placeholder="Ej. pastor (mín. 3 letras)"></label>
+      <button class="gbtn sec" style="align-self:flex-end" onclick="bSearch()">Buscar</button>
+    </div>
+    <div id="bOut" class="tp-texto" style="max-height:none"></div>
+  </div>
+</section>
+
 <!-- JUEGOS -->
 <section id="juegos">
   <h2>Juegos</h2>
@@ -214,6 +365,10 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
 </section>
 </main>
 
+<div id="ensayo"><div class="bar-top"><b id="eTit" style="flex:1;min-width:140px;font-family:Lora,serif"></b><span class="clock" id="eClock">00:00</span><span id="eGoal" style="font-size:.85rem;opacity:.8"></span>
+<button class="eb" id="ePlay" onclick="eToggle()">▶ Iniciar</button><button class="eb" onclick="eReset()">↺</button><button class="eb" onclick="eFont(-4)">A−</button><button class="eb" onclick="eFont(4)">A+</button><button class="eb" onclick="eFull()">⛶</button><button class="eb" onclick="eClose()">✕ Salir</button></div>
+<div class="prog"><div id="eProg"></div></div><div class="body" id="eBody"><div class="sname" id="eName"></div><div class="stext" id="eText"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#231b16"><button class="eb" onclick="eGo(-1)">◀ Anterior</button><div class="dots" id="eDots"></div><button class="eb" onclick="eGo(1)">Siguiente ▶</button></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="card" id="modalBody"></div></div>
 
 <script>
@@ -258,7 +413,7 @@ const W=[
 ];
 $('words').innerHTML=W.map((w,i)=>`<div class="card" style="cursor:pointer;margin:0" onclick="wordInfo(${i})"><b style="font-family:Lora,serif;font-size:1.1rem">${w[0]}</b><br><span class="mut">${w[1]}: <i>${w[2]}</i></span></div>`).join('');
 function wordInfo(i){const w=W[i];modal(`<h3 style="margin-top:0">${w[0]}</h3><p><b>${w[1]}:</b> <i>${w[2]}</i></p><p>${w[3]}</p>${w[4]?`<p>Ver <span class="ref">${w[4]}</span></p>`:''}`)}
-const ETI={"Génesis":"Griego: “origen”, “principio”.","Éxodo":"Griego: “salida” (de Egipto).","Levítico":"Latín/griego: relativo a los levitas (sacerdocio y culto).","Números":"Por los censos del pueblo.","Deuteronomio":"Griego: “segunda ley” (repetición de la ley).","Salmos":"Griego psalmoí: cantos acompañados con instrumento de cuerda.","Eclesiastés":"Del hebreo Qohélet: “el que convoca a la asamblea”, “predicador”.","Hechos":"Los hechos de los apóstoles.","Apocalipsis":"Griego apokálypsis: “revelación”, “quitar el velo”."};
+const ETI={"Génesis":"Griego: “origen”, “principio”.","Proverbios":"Del latín proverbium; en hebreo Mishlé: “dichos”, “comparaciones”.","Éxodo":"Griego: “salida” (de Egipto).","Levítico":"Latín/griego: relativo a los levitas (sacerdocio y culto).","Números":"Por los censos del pueblo.","Deuteronomio":"Griego: “segunda ley” (repetición de la ley).","Salmos":"Griego psalmoí: cantos acompañados con instrumento de cuerda.","Eclesiastés":"Del hebreo Qohélet: “el que convoca a la asamblea”, “predicador”.","Hechos":"Los hechos de los apóstoles.","Apocalipsis":"Griego apokálypsis: “revelación”, “quitar el velo”."};
 
 // Cristo flow
 const CR=[
@@ -480,7 +635,22 @@ ST["Apocalipsis"]={caps:22,grupo:"Profecía",prop:"Revelar a Jesucristo glorioso
  preg:["De las siete iglesias, ¿a cuál nos parecemos más hoy y por qué?","¿Qué significa para nosotros que Cristo sea a la vez León y Cordero (Ap 5)?","¿Cómo nos consuela Apocalipsis 21:4 en medio de las dificultades?"],
  quiz:[["¿En qué isla recibió Juan la revelación?",["Patmos","Creta","Chipre","Malta"],"Ap 1:9"],["¿A cuántas iglesias se dirigen las cartas?",["Siete","Doce","Tres","Diez"],"Ap 1:11"],["¿Qué le reprocha Cristo a la iglesia de Éfeso?",["Haber dejado su primer amor","No tener dinero","Ser muy pequeña","No tener ancianos"],"Ap 2:4"],["¿Qué iglesia era “ni fría ni caliente”?",["Laodicea","Filadelfia","Esmirna","Pérgamo"],"Ap 3:15-16"],["“He aquí, yo estoy a la puerta y…”",["llamo","espero","juzgo","escucho"],"Ap 3:20"],["¿Quién es digno de abrir el libro de los siete sellos?",["El Cordero, el León de Judá","Juan","Un ángel","Los ancianos"],"Ap 5:5-9"],["¿Qué nombre lleva escrito el jinete del caballo blanco?",["Rey de reyes y Señor de señores","Hijo de David","El Profeta","Emanuel"],"Ap 19:16"],["Según Ap 21:4, Dios enjugará…",["toda lágrima","todos los mares","todo el oro","toda ciudad"],"Ap 21:4"],["“Yo soy el Alfa y la…”",["Omega","Beta","Luz","Puerta"],"Ap 22:13"],["¿Con qué oración termina casi el libro?",["Amén; sí, ven, Señor Jesús","Padre nuestro","Hosanna en las alturas","Aleluya, amén"],"Ap 22:20"]]};
 
-const ORDER=["Génesis","Marcos","Juan","Romanos","Tito","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"];
+ST["Proverbios"]={caps:31,grupo:"Poéticos (sabiduría)",prop:"Enseñar sabiduría práctica para la vida diaria, que empieza por el temor de Jehová.",propRef:"Pr 1:2-7",tema:"La sabiduría para vivir bien delante de Dios. La mayoría son de Salomón (1:1; 10:1; 25:1); también hay palabras de los sabios (22:17), de Agur (30:1) y del rey Lemuel (31:1).",
+ flow:[
+  ["Propósito del libro","1:1-7","Para qué se escribió y cuál es el punto de partida.",[ch("Los proverbios de Salomón","Pr 1:1",""),ch("Para entender sabiduría","Pr 1:2-6",""),ch("El principio de la sabiduría","Pr 1:7","Es el temor de Jehová.")]],
+  ["Consejos de un padre a su hijo","1:8 – 9:18","Discursos que invitan a elegir la sabiduría y no la necedad.",[ch("La sabiduría clama en las calles","Pr 1:20-23",""),ch("Fíate de Jehová","Pr 3:5-6","Y no estribes en tu prudencia."),ch("Guarda tu corazón","Pr 4:23","Porque de él mana la vida."),ch("Ve a la hormiga","Pr 6:6-8","Lección para el perezoso."),ch("La sabiduría habla","Pr 8",""),ch("El temor de Jehová","Pr 9:10","")]],
+  ["Proverbios de Salomón","10:1 – 22:16","Dichos breves sobre la palabra, el trabajo, la familia, el dinero y las amistades.",[ch("El hijo sabio","Pr 10:1","Alegra al padre."),ch("Con los sabios","Pr 13:20","El que anda con los sabios, sabio será."),ch("La blanda respuesta","Pr 15:1","Quita la ira."),ch("Encomienda a Jehová tus obras","Pr 16:3",""),ch("Antes del quebrantamiento","Pr 16:18","Es la soberbia."),ch("En todo tiempo ama el amigo","Pr 17:17",""),ch("El poder de la lengua","Pr 18:21",""),ch("Instruye al niño","Pr 22:6","")]],
+  ["Palabras de los sabios","22:17 – 24:34","Consejos sobre la justicia, la ambición y la perseverancia.",[ch("Inclina tu oído","Pr 22:17",""),ch("Siete veces cae el justo","Pr 24:16","Y se torna a levantar.")]],
+  ["Proverbios copiados por los varones de Ezequías","25 – 29","Más proverbios de Salomón, reunidos en tiempos del rey Ezequías.",[ch("Copiados en tiempos de Ezequías","Pr 25:1",""),ch("Si tu enemigo tuviere hambre","Pr 25:21-22",""),ch("Hierro con hierro se aguza","Pr 27:17","")]],
+  ["Palabras de Agur","30","Humildad ante Dios y observaciones de la creación.",[ch("Toda palabra de Dios es limpia","Pr 30:5",""),ch("Ni pobreza ni riquezas","Pr 30:8-9","")]],
+  ["El rey Lemuel y la mujer fuerte","31","Consejos de una madre a su hijo rey y el retrato de la mujer fuerte (virtuosa).",[ch("Abre tu boca por el mudo","Pr 31:8-9","Defender al necesitado."),ch("Mujer fuerte, ¿quién la hallará?","Pr 31:10-31",""),ch("La mujer que teme a Jehová","Pr 31:30","Ésa será alabada.")]]
+ ],
+ cristo:[["Sabiduría de Dios","Cristo es poder y sabiduría de Dios.","1 Co 1:24, 30"],["Todos los tesoros","En Él está escondida toda la sabiduría.","Col 2:3"],["Más que Salomón","Jesús es mayor que el rey sabio.","Mt 12:42"],["La sabiduría de Proverbios 8","Muchos la leen como una figura de Cristo; otros, como la sabiduría de Dios personificada.","Pr 8:22-31"]],
+ apl:[["🧭","Confiar en mis decisiones","Poner mis planes en manos de Dios.","Pr 3:5-6"],["❤️","Cuidar el corazón","Vigilar lo que dejo entrar en mi mente.","Pr 4:23"],["🗣️","Responder con calma","Una palabra suave apaga el enojo.","Pr 15:1"],["🐜","Trabajar con diligencia","Aprender de la hormiga.","Pr 6:6-8"],["👥","Elegir bien a mis amigos","Andar con los sabios.","Pr 13:20"]],
+ preg:["¿Qué decisión necesitamos poner en manos de Dios esta semana (Pr 3:5-6)?","¿Cómo nos hablamos en casa cuando estamos enojados? ¿Qué cambiaría con Proverbios 15:1?","¿Qué amistades nos ayudan a ser más sabios y cuáles nos alejan (Pr 13:20)?"],
+ quiz:[["¿Cuál es el principio de la sabiduría?",["El temor de Jehová","Estudiar mucho","Tener experiencia","Ser rico"],"Pr 1:7"],["¿Quién es el autor de la mayoría de los proverbios?",["Salomón","David","Moisés","Isaías"],"Pr 1:1"],["“Fíate de Jehová de todo tu corazón, y no estribes en…”",["tu prudencia","tus riquezas","tus amigos","tu fuerza"],"Pr 3:5"],["“Sobre toda cosa guardada guarda tu…”",["corazón","dinero","casa","nombre"],"Pr 4:23"],["¿A qué animal manda mirar al perezoso?",["A la hormiga","Al león","A la abeja","Al águila"],"Pr 6:6"],["La blanda respuesta quita…",["la ira","la pobreza","el miedo","la tristeza"],"Pr 15:1"],["Antes del quebrantamiento es…",["la soberbia","la pobreza","la enfermedad","la guerra"],"Pr 16:18"],["La muerte y la vida están en poder de…",["la lengua","el rey","la riqueza","la suerte"],"Pr 18:21"],["¿Quiénes copiaron los proverbios de los capítulos 25 al 29?",["Los varones de Ezequías","Los sacerdotes","Los profetas","Los escribas de David"],"Pr 25:1"],["¿Qué capítulo describe a la mujer fuerte (virtuosa)?",["31","1","15","22"],"Pr 31:10"]]};
+
+const ORDER=["Génesis","Proverbios","Marcos","Juan","Romanos","Tito","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"];
 let cur="Juan";
 
 // progreso
@@ -575,6 +745,180 @@ function startTest(){const all=AT.map(b=>[b[0],'AT']).concat(NT.map(b=>[b[0],'NT
 function drawT(){const g=$('game');if(t.i>=t.list.length){best('test',t.s);g.innerHTML=`<h3>Resultado: ${t.s}/15</h3><button class="gbtn" onclick="startTest()">Otra vez</button>`;return}
  g.innerHTML=`<div class="mut">Ronda ${t.i+1} de 15 · Puntos: ${t.s}</div><div class="bar"><div style="width:${t.i/15*100}%"></div></div><h3 style="text-align:center;font-size:1.6rem">${t.list[t.i][0]}</h3><div style="text-align:center"><button class="gbtn" onclick="ansT('AT')">Antiguo T.</button><button class="gbtn" onclick="ansT('NT')">Nuevo T.</button></div><p id="tfb" style="text-align:center"></p>`}
 function ansT(a){if(t.lock)return;t.lock=1;const ok=a===t.list[t.i][1];if(ok)t.s++;$('tfb').innerHTML=ok?'✅ ¡Correcto!':`❌ Es del ${t.list[t.i][1]==='AT'?'Antiguo':'Nuevo'} Testamento`;setTimeout(()=>{t.lock=0;t.i++;drawT()},900)}
+
+// ===== TALLER DE PRÉDICAS =====
+const TPK='tallerPredicas', TPD='tallerBorradorActual';
+const SECS=[
+ {k:'gancho',t:'Gancho',h:'Una pregunta, historia o situación de la vida diaria que capte la atención en el primer minuto.'},
+ {k:'contexto',t:'Contexto',h:'Quién escribe, a quién, qué pasaba. Lo justo para entender el pasaje.'},
+ {k:'idea',t:'Idea central',h:'Una sola frase clara que la gente pueda recordar al salir.'},
+ {k:'ilustracion',t:'Ilustración',h:'Una historia o imagen que haga visible la idea. Puedes traer una de tu banco.'},
+ {k:'aplicacion',t:'Aplicación',h:'Qué creer, cambiar o hacer esta semana. Concreto y práctico.'},
+ {k:'cierre',t:'Cierre',h:'Volver al gancho, invitar a responder y orar.'}
+];
+let TP={predicas:[],ilus:[]};
+try{TP=Object.assign(TP,JSON.parse(localStorage.getItem(TPK)||'{}'))}catch(e){}
+const tpSaveStore=()=>{try{localStorage.setItem(TPK,JSON.stringify(TP));return true}catch(e){return false}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let tpCur=null;
+
+// --- Biblia ---
+let BIB=null,bibP=null;
+function loadBible(){if(BIB)return Promise.resolve(BIB);if(!bibP)bibP=fetch('rv1909.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>BIB=j);return bibP}
+const refStr=r=>r&&BIB?`${BIB.n[r.b]} ${r.c}:${r.v1}${r.v2>r.v1?'-'+r.v2:''}`:'';
+const passText=r=>{const vs=BIB.c[r.b][r.c-1];const o=[];for(let v=r.v1;v<=r.v2;v++)o.push(v+' '+(vs[v-1]||''));return o.join('\n')};
+const opts=(n,sel,from=1)=>Array.from({length:n},(_,i)=>i+from).map(i=>`<option value="${i}" ${i==sel?'selected':''}>${i}</option>`).join('');
+
+// --- Pestañas ---
+document.querySelectorAll('#tpTabs button').forEach(b=>b.onclick=()=>tpTab(b.dataset.t));
+function tpTab(t){document.querySelectorAll('#tpTabs button').forEach(b=>b.classList.toggle('sec',b.dataset.t!==t));['nueva','mis','banco','biblia'].forEach(p=>$('tp-'+p).style.display=p===t?'block':'none');
+ if(t==='mis')tpList();if(t==='banco')ilList();if(t==='biblia')bInit()}
+document.querySelector('[data-s="taller"]').addEventListener('click',tpInit);
+let tpReady=false;
+function tpInit(){if(tpReady)return;tpReady=true;
+ loadBible().then(()=>{
+  let d=null;try{d=JSON.parse(localStorage.getItem(TPD)||'null')}catch(e){}
+  tpCur=d||blank();fillForm()
+ }).catch(()=>{$('pTexto').innerHTML='<span style="color:#a04b3a">No se pudo cargar el texto bíblico (rv1909.json). Revisa que el archivo esté subido junto a index.html.</span>'})}
+function blank(){return{id:uid(),titulo:'',fecha:today(),dur:25,lugar:'',publico:'',enfoque:'',estudio:'',ref:{b:42,c:10,v1:11,v2:16},secs:{},estado:'Borrador',notasPost:'',created:Date.now()}}
+
+// --- Formulario ---
+function fillForm(){const c=tpCur;
+ $('pLib').innerHTML=BIB.n.map((n,i)=>`<option value="${i}" ${i==c.ref.b?'selected':''}>${n}</option>`).join('');
+ refSelects();
+ [['pTit','titulo'],['pFec','fecha'],['pDur','dur'],['pLug','lugar'],['pPub','publico'],['pEnf','enfoque'],['pEst','estudio']].forEach(([id,k])=>$(id).value=c[k]??'');
+ $('pSecs').innerHTML=SECS.map(s=>`<div class="tp-sec"><h4>${s.t}</h4><div class="hint">${s.h}</div><textarea data-k="${s.k}" placeholder="Escribe aquí…">${esc(c.secs[s.k]||'')}</textarea></div>`).join('');
+ $('pSecs').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{tpCur.secs[t.dataset.k]=t.value;draft()});
+ ilSuggest()}
+function refSelects(){const r=tpCur.ref,nc=BIB.c[r.b].length;if(r.c>nc)r.c=1;const nv=BIB.c[r.b][r.c-1].length;if(r.v1>nv)r.v1=1;if(r.v2>nv||r.v2<r.v1)r.v2=Math.min(nv,r.v1);
+ $('pCap').innerHTML=opts(nc,r.c);$('pV1').innerHTML=opts(nv,r.v1);$('pV2').innerHTML=opts(nv-r.v1+1,r.v2,r.v1);
+ $('pTexto').innerHTML=`<div class="mut" style="font-family:Inter;margin-bottom:4px"><b>${refStr(r)}</b> · Reina-Valera 1909</div>`+BIB.c[r.b][r.c-1].slice(r.v1-1,r.v2).map((t,i)=>`<sup>${r.v1+i}</sup>${esc(t)} `).join('')}
+$('pLib').onchange=e=>{tpCur.ref={b:+e.target.value,c:1,v1:1,v2:1};refSelects();ilSuggest();draft()};
+$('pCap').onchange=e=>{Object.assign(tpCur.ref,{c:+e.target.value,v1:1,v2:1});refSelects();draft()};
+$('pV1').onchange=e=>{tpCur.ref.v1=+e.target.value;if(tpCur.ref.v2<tpCur.ref.v1)tpCur.ref.v2=tpCur.ref.v1;refSelects();draft()};
+$('pV2').onchange=e=>{tpCur.ref.v2=+e.target.value;refSelects();draft()};
+[['pTit','titulo'],['pFec','fecha'],['pDur','dur'],['pLug','lugar'],['pPub','publico'],['pEnf','enfoque'],['pEst','estudio']].forEach(([id,k])=>$(id).addEventListener('input',e=>{tpCur[k]=k==='dur'?(+e.target.value||25):e.target.value;draft();if(k==='enfoque')ilSuggest()}));
+let dT;function draft(){clearTimeout(dT);dT=setTimeout(()=>{try{localStorage.setItem(TPD,JSON.stringify(tpCur))}catch(e){}},400)}
+
+// --- Instrucción para Claude ---
+function buildPrompt(){const c=tpCur,r=c.ref;
+ let p=`Ayúdame a preparar un BORRADOR de prédica. Yo haré el estudio y la oración; tú solo propón una base que yo corregiré con mis palabras.
+
+PASAJE: ${refStr(r)} (Reina-Valera 1909)
+${passText(r)}
+`;
+ if(c.titulo)p+=`\nTítulo tentativo: ${c.titulo}`;
+ if(c.publico)p+=`\nPúblico: ${c.publico}`;
+ if(c.lugar)p+=`\nReunión: ${c.lugar}`;
+ if(c.enfoque)p+=`\nEnfoque o necesidad: ${c.enfoque}`;
+ p+=`\nDuración aproximada: ${c.dur||25} minutos`;
+ if(c.estudio&&c.estudio.trim())p+=`\n\nMIS NOTAS DE ESTUDIO Y ORACIÓN (tómalas como base principal):\n${c.estudio.trim()}`;
+ if(c.secs.ilustracion&&c.secs.ilustracion.trim())p+=`\n\nILUSTRACIÓN QUE QUIERO USAR:\n${c.secs.ilustracion.trim()}`;
+ p+=`
+
+INDICACIONES:
+- Estilo cercano y sencillo, que conecte con la gente; frases cortas, como se habla.
+- Fiel al texto y a su contexto. No inventes datos históricos ni citas; si algo es incierto, dilo.
+- Una sola idea central, clara y memorable.
+- Usa la Reina-Valera 1909 si citas otros versículos (solo referencias si no estás seguro del texto exacto).
+
+Responde EXACTAMENTE con estas 6 secciones, en este orden, cada una empezando con su título en mayúsculas seguido de dos puntos:
+GANCHO:
+CONTEXTO:
+IDEA CENTRAL: (una sola frase)
+ILUSTRACIÓN:${c.secs.ilustracion&&c.secs.ilustracion.trim()?' (desarrolla la mía)':' (propón una idea; yo pondré la mía si tengo)'}
+APLICACIÓN: (2 o 3 puntos concretos)
+CIERRE: (incluye una invitación y una breve oración)`;
+ return p}
+function copyText(t,msgEl){const ok=()=>{msgEl.textContent='✓ Copiado. Pégalo en Claude.';setTimeout(()=>msgEl.textContent='',4000)};
+ const fb=()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let s=false;try{s=document.execCommand('copy')}catch(e){}ta.remove();if(s)ok();else{msgEl.textContent='No se pudo copiar automáticamente. Selecciona el texto y cópialo.';$('pPaste').value=t}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function tpCopyPrompt(){if(!BIB)return;copyText(buildPrompt(),$('pCopyMsg'))}
+
+// --- Repartir borrador ---
+const HEADS=[['gancho','GANCHO'],['contexto','CONTEXTO'],['idea','IDEA CENTRAL'],['ilustracion','ILUSTRACION'],['aplicacion','APLICACION'],['cierre','CIERRE']];
+function tpSplit(){const raw=$('pPaste').value;if(!raw.trim()){$('pSplitMsg').textContent='Primero pega el borrador.';return}
+ const up=[...raw].map(ch=>ch.normalize('NFD')[0].toUpperCase()).join('');
+ const re=/^[ \t>#*_-]*(?:\d+[.)]\s*)?(GANCHO|CONTEXTO|IDEA CENTRAL|ILUSTRACION|APLICACION|APLICACIONES|CIERRE)\b[ \t*_]*:?[ \t*_]*/gm;
+ const hits=[];let m;while((m=re.exec(up)))hits.push({name:m[1].replace('APLICACIONES','APLICACION'),start:m.index,end:m.index+m[0].length});
+ if(!hits.length){$('pSplitMsg').textContent='No encontré los títulos (GANCHO:, CONTEXTO:, …). Revisa que Claude haya usado ese formato.';return}
+ const filled=[];
+ hits.forEach((h,i)=>{const body=raw.slice(h.end,i+1<hits.length?hits[i+1].start:raw.length).trim().replace(/^\*+\s*|\s*\*+$/g,'');const k=HEADS.find(x=>x[1]===h.name)[0];
+  if(body){const prev=tpCur.secs[k]&&tpCur.secs[k].trim();tpCur.secs[k]=prev&&k==='ilustracion'&&!norm(body).includes(norm(prev).slice(0,30))?prev+'\n\n— Sugerencia de Claude —\n'+body:body;filled.push(SECS.find(s=>s.k===k).t)}});
+ fillForm();draft();$('pSplitMsg').textContent='✓ Repartido en: '+filled.join(', ')+'. Ahora revísalo y hazlo tuyo.'}
+
+// --- Guardar / nueva ---
+function tpSave(silent){if(!tpCur)return;tpCur.updated=Date.now();if(!tpCur.titulo)tpCur.titulo='Prédica sobre '+refStr(tpCur.ref);
+ if(tpCur.estado==='Borrador'&&SECS.every(s=>(tpCur.secs[s.k]||'').trim()))tpCur.estado='Preparada';
+ const i=TP.predicas.findIndex(p=>p.id===tpCur.id);const copy=JSON.parse(JSON.stringify(tpCur));if(i>=0)TP.predicas[i]=copy;else TP.predicas.unshift(copy);
+ const ok=tpSaveStore();$('pTit').value=tpCur.titulo;draft();if(!silent){$('pSaveMsg').textContent=ok?'✓ Guardada en “Mis prédicas” ('+tpCur.estado+')':'No se pudo guardar en este navegador.';setTimeout(()=>$('pSaveMsg').textContent='',4000)}}
+function tpNew(){tpCur=blank();$('pPaste').value='';fillForm();draft();window.scrollTo({top:$('taller').offsetTop,behavior:'smooth'})}
+function tpOpen(id){const p=TP.predicas.find(x=>x.id===id);if(!p)return;tpCur=JSON.parse(JSON.stringify(p));$('pPaste').value='';tpTab('nueva');fillForm();draft()}
+
+// --- Mis prédicas ---
+function tpList(){const q=norm($('mBus').value),st=$('mEst').value;
+ const L=TP.predicas.filter(p=>(!st||p.estado===st)&&(!q||norm([p.titulo,p.lugar,p.publico,BIB?refStr(p.ref):''].join(' ')).includes(q))).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.updated||0)-(a.updated||0));
+ $('mList').innerHTML=L.length?L.map(p=>`<div class="card"><div class="tp-item"><div><b style="font-family:Lora,serif;font-size:1.05rem">${esc(p.titulo)}</b> <span class="tp-st ${p.estado}">${p.estado}</span><br><span class="mut">${BIB?esc(refStr(p.ref)):''} · ${esc(p.fecha||'sin fecha')}${p.lugar?' · '+esc(p.lugar):''}</span>${p.notasPost?`<br><span class="mut">📝 ${esc(p.notasPost)}</span>`:''}</div>
+ <div><button class="tp-mini" onclick="tpOpen('${p.id}')">✏️ Abrir</button><button class="tp-mini" onclick="tpRehearse(TP.predicas.find(x=>x.id==='${p.id}'))">🎙️ Ensayar</button><button class="tp-mini" onclick="tpPreached('${p.id}')">✅ Predicada</button><button class="tp-mini" onclick="tpDup('${p.id}')">📄 Duplicar</button><button class="tp-mini del" onclick="tpDel('${p.id}',this)">🗑️</button></div></div><div id="pp-${p.id}"></div></div>`).join(''):'<div class="card mut">Aún no tienes prédicas guardadas. Ve a “Preparar” para empezar.</div>'}
+function tpPreached(id){const p=TP.predicas.find(x=>x.id===id),box=$('pp-'+id);box.innerHTML=`<div class="tp-row" style="margin-top:8px"><label>Fecha en que la prediqué<input type="date" id="pf-${id}" value="${esc(p.fecha||today())}"></label><label style="flex:3">¿Cómo te fue? (notas para la próxima)<input id="pn-${id}" value="${esc(p.notasPost||'')}" placeholder="Ej. Me pasé 5 min; la ilustración conectó mucho"></label></div><button class="tp-mini" onclick="tpPreachedOk('${id}')">Guardar</button>`}
+function tpPreachedOk(id){const p=TP.predicas.find(x=>x.id===id);p.estado='Predicada';p.fecha=$('pf-'+id).value;p.notasPost=$('pn-'+id).value;p.updated=Date.now();tpSaveStore();if(tpCur&&tpCur.id===id){tpCur.estado=p.estado;tpCur.fecha=p.fecha;tpCur.notasPost=p.notasPost;draft()}tpList()}
+function tpDup(id){const p=JSON.parse(JSON.stringify(TP.predicas.find(x=>x.id===id)));p.id=uid();p.titulo+=' (copia)';p.estado='Borrador';p.notasPost='';p.fecha=today();p.created=p.updated=Date.now();TP.predicas.unshift(p);tpSaveStore();tpList()}
+function tpDel(id,btn){if(btn.dataset.c){TP.predicas=TP.predicas.filter(x=>x.id!==id);tpSaveStore();tpList()}else{btn.dataset.c=1;btn.textContent='¿Eliminar? Toca otra vez';setTimeout(()=>{if(btn.isConnected){btn.dataset.c='';btn.textContent='🗑️'}},4000)}}
+
+// --- Respaldo ---
+function tpExport(){const blob=new Blob([JSON.stringify({app:'Taller de Prédicas',fecha:new Date().toISOString(),...TP},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mis-predicas-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('bkMsg').textContent='✓ Respaldo descargado.'}
+function tpImport(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);let np=0,ni=0;(d.predicas||[]).forEach(p=>{if(p&&p.id&&!TP.predicas.some(x=>x.id===p.id)){TP.predicas.push(p);np++}});(d.ilus||[]).forEach(x=>{if(x&&x.id&&!TP.ilus.some(y=>y.id===x.id)){TP.ilus.push(x);ni++}});tpSaveStore();$('bkMsg').textContent=`✓ Restaurado: ${np} prédicas y ${ni} ilustraciones nuevas.`;tpList()}catch(e){$('bkMsg').textContent='Ese archivo no es un respaldo válido.'}inp.value=''};rd.readAsText(f)}
+
+// --- Banco de ilustraciones ---
+let ilEdit=null;
+function ilSave(){const t=$('iTit').value.trim(),x=$('iTxt').value.trim();if(!t||!x){$('iMsg').textContent='Escribe al menos el título y la anécdota.';return}
+ const o={id:ilEdit||uid(),titulo:t,texto:x,temas:$('iTem').value.trim(),pasajes:$('iPas').value.trim(),updated:Date.now()};
+ const i=TP.ilus.findIndex(y=>y.id===o.id);if(i>=0)TP.ilus[i]=Object.assign(TP.ilus[i],o);else TP.ilus.unshift(Object.assign(o,{usos:0,created:Date.now()}));
+ tpSaveStore();ilClear();$('iMsg').textContent='✓ Guardada.';setTimeout(()=>$('iMsg').textContent='',3000);ilList();if(tpCur)ilSuggest()}
+function ilClear(){ilEdit=null;['iTit','iTxt','iTem','iPas'].forEach(i=>$(i).value='');$('iFormTit').textContent='Nueva ilustración'}
+function ilEditF(id){const x=TP.ilus.find(y=>y.id===id);ilEdit=id;$('iTit').value=x.titulo;$('iTxt').value=x.texto;$('iTem').value=x.temas||'';$('iPas').value=x.pasajes||'';$('iFormTit').textContent='Editar ilustración';$('iTit').scrollIntoView({behavior:'smooth',block:'center'})}
+function ilDel(id,btn){if(btn.dataset.c){TP.ilus=TP.ilus.filter(x=>x.id!==id);tpSaveStore();ilList()}else{btn.dataset.c=1;btn.textContent='¿Eliminar? Toca otra vez';setTimeout(()=>{if(btn.isConnected){btn.dataset.c='';btn.textContent='🗑️'}},4000)}}
+const ilCard=(x,extra)=>`<div class="card"><b>${esc(x.titulo)}</b>${x.usos?` <span class="mut">· usada ${x.usos} ${x.usos>1?'veces':'vez'}</span>`:''}<p style="white-space:pre-wrap;margin:6px 0">${esc(x.texto)}</p><span class="mut">${x.temas?'🏷️ '+esc(x.temas):''}${x.pasajes?' · 📖 '+esc(x.pasajes):''}</span><div style="margin-top:6px">${extra}</div></div>`;
+function ilList(){const q=norm($('iBus').value);const L=TP.ilus.filter(x=>!q||norm([x.titulo,x.texto,x.temas,x.pasajes].join(' ')).includes(q));
+ $('iList').innerHTML=L.length?L.map(x=>ilCard(x,`<button class="tp-mini" onclick="ilEditF('${x.id}')">✏️ Editar</button><button class="tp-mini del" onclick="ilDel('${x.id}',this)">🗑️</button>`)).join(''):`<div class="card mut">${TP.ilus.length?'No hay coincidencias.':'Tu banco está vacío. Guarda anécdotas de tu vida, noticias o historias, y vincúlalas a pasajes.'}</div>`}
+function ilSuggest(){if(!BIB||!tpCur){return}const bn=norm(BIB.n[tpCur.ref.b]).replace(/^san /,'');const enf=norm(tpCur.enfoque).split(/[ ,;]+/).filter(w=>w.length>3);
+ const sc=x=>{let s=0;const ps=norm(x.pasajes);if(ps.includes(bn))s+=3;if(ps.includes(bn+' '+tpCur.ref.c))s+=3;const tm=norm(x.temas+' '+x.titulo);enf.forEach(w=>{if(tm.includes(w))s+=2});return s};
+ const L=TP.ilus.map(x=>[sc(x),x]).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3);
+ $('pIlusSug').innerHTML=TP.ilus.length?`<h4 style="font-family:Lora,serif;margin:14px 0 4px">💡 De tu banco de ilustraciones</h4>${L.length?L.map(([,x])=>ilCard(x,`<button class="tp-mini" onclick="ilUse('${x.id}')">➕ Usar en esta prédica</button>`)).join(''):'<p class="mut">Ninguna vinculada a este pasaje o enfoque. <a href="#" onclick="tpTab(\'banco\');return false">Ver todo el banco</a></p>'}`:''}
+function ilUse(id){const x=TP.ilus.find(y=>y.id===id);const cur=(tpCur.secs.ilustracion||'').trim();tpCur.secs.ilustracion=(cur?cur+'\n\n':'')+x.texto;x.usos=(x.usos||0)+1;tpSaveStore();fillForm();draft();document.querySelector('[data-k="ilustracion"]').scrollIntoView({behavior:'smooth',block:'center'})}
+
+// --- Leer RV1909 ---
+let bReady=false;
+function bInit(){loadBible().then(()=>{if(bReady)return;bReady=true;$('bLib').innerHTML=BIB.n.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('bLib').value=42;bCaps();bShow()})}
+function bCaps(){$('bCap').innerHTML=opts(BIB.c[+$('bLib').value].length,1)}
+function bShow(){const b=+$('bLib').value,c=+$('bCap').value;$('bOut').innerHTML=`<h3 style="margin-top:0;font-family:Lora">${BIB.n[b]} ${c}</h3>`+BIB.c[b][c-1].map((t,i)=>`<sup>${i+1}</sup>${esc(t)} `).join('')+`<p class="mut" style="font-family:Inter;margin-top:12px">Reina-Valera 1909 · dominio público. <a href="#" onclick="bToSermon(${b},${c});return false">Preparar una prédica con este capítulo →</a></p>`}
+$('bLib').onchange=()=>{bCaps();bShow()};$('bCap').onchange=bShow;
+$('bBus').addEventListener('keydown',e=>{if(e.key==='Enter')bSearch()});
+function bSearch(){const q=norm($('bBus').value.trim());if(q.length<3){$('bOut').innerHTML='<span class="mut">Escribe al menos 3 letras.</span>';return}
+ loadBible().then(()=>{const R=[];BIB.c.forEach((bk,b)=>bk.forEach((ch,c)=>ch.forEach((t,v)=>{if(R.length<300&&norm(t).includes(q))R.push([b,c,v,t])})));
+  const hl=t=>{const n=norm(t);let o='',i=0,k;while((k=n.indexOf(q,i))>=0){o+=esc(t.slice(i,k))+'<mark class="tp-hl">'+esc(t.slice(k,k+q.length))+'</mark>';i=k+q.length}return o+esc(t.slice(i))};
+  $('bOut').innerHTML=`<p class="mut" style="font-family:Inter;margin-top:0">${R.length>=300?'Más de 300':R.length} resultado(s) para “${esc($('bBus').value)}”</p>`+R.map(([b,c,v,t])=>`<p style="margin:6px 0"><a href="#" onclick="$('bLib').value=${b};bCaps();$('bCap').value=${c+1};bShow();return false" class="ref">${BIB.n[b]} ${c+1}:${v+1}</a> ${hl(t)}</p>`).join('')})}
+function bToSermon(b,c){tpTab('nueva');tpCur.ref={b,c,v1:1,v2:Math.min(BIB.c[b][c-1].length,10)};refSelects();ilSuggest();draft()}
+
+// --- Modo ensayo ---
+let E={i:0,secs:[],t:0,run:false,iv:null,fs:Number(localStorage.getItem('tpFont'))||34,dur:25};
+function tpRehearse(p){if(!p||!BIB)return;const sl=[{t:'Lectura · '+refStr(p.ref),x:passText(p.ref)}];SECS.forEach(s=>{const x=(p.secs[s.k]||'').trim();if(x)sl.push({t:s.t,x})});
+ E.secs=sl;E.i=0;E.t=0;E.run=false;E.dur=+p.dur||25;clearInterval(E.iv);$('eTit').textContent=p.titulo||'Ensayo';$('ensayo').style.display='flex';document.body.style.overflow='hidden';eDraw();eClock()}
+function eDraw(){const s=E.secs[E.i];$('eName').textContent=s.t+'  ·  '+(E.i+1)+'/'+E.secs.length;$('eText').textContent=s.x;$('eText').style.fontSize=E.fs+'px';$('eProg').style.width=((E.i+1)/E.secs.length*100)+'%';
+ $('eDots').innerHTML=E.secs.map((_,i)=>`<span class="${i===E.i?'on':''}" onclick="E.i=${i};eDraw()"></span>`).join('');$('eBody').scrollTop=0}
+function eClock(){const m=Math.floor(E.t/60),s=E.t%60,el=$('eClock');el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const lim=E.dur*60;el.className='clock'+(E.t>lim?' over':E.t>lim*.85?' warn':'');$('eGoal').textContent='Meta: '+E.dur+' min'+(E.t>lim?' · ¡te pasaste!':'');$('ePlay').textContent=E.run?'⏸ Pausa':'▶ Iniciar'}
+function eToggle(){E.run=!E.run;clearInterval(E.iv);if(E.run)E.iv=setInterval(()=>{E.t++;eClock()},1000);eClock()}
+function eReset(){E.run=false;clearInterval(E.iv);E.t=0;eClock()}
+function eGo(d){E.i=Math.max(0,Math.min(E.secs.length-1,E.i+d));eDraw()}
+function eFont(d){E.fs=Math.max(18,Math.min(80,E.fs+d));try{localStorage.setItem('tpFont',E.fs)}catch(e){}eDraw()}
+function eFull(){const el=$('ensayo');try{if(!document.fullscreenElement)(el.requestFullscreen||el.webkitRequestFullscreen).call(el);else document.exitFullscreen()}catch(e){}}
+function eClose(){E.run=false;clearInterval(E.iv);$('ensayo').style.display='none';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.addEventListener('keydown',e=>{if($('ensayo').style.display!=='flex')return;if(e.key==='ArrowRight'||e.key==='PageDown'){eGo(1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){eGo(-1);e.preventDefault()}else if(e.key===' '){eToggle();e.preventDefault()}else if(e.key==='Escape'&&!document.fullscreenElement)eClose()});
+if(location.hash==='#taller')tpInit();
+
 </script>
 </body>
 </html>
