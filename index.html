@@ -114,6 +114,38 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
 #ensayo .dots{display:flex;gap:6px;justify-content:center;padding:10px;flex-wrap:wrap}
 #ensayo .dots span{width:10px;height:10px;border-radius:50%;background:#4c3d33;cursor:pointer}
 #ensayo .dots span.on{background:#d9a85a}
+
+/* ===== Conoce a Jesús ===== */
+.cj-hero{background:linear-gradient(135deg,#6e3a2c,#b8892f);color:#fff;border-radius:16px;padding:26px 22px;text-align:center;margin-bottom:14px}
+.cj-bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.cj-bar div{height:100%;background:var(--gold);transition:width .35s}
+.cj-dots{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.cj-dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:#fff;font:700 .85rem Inter;color:var(--acc);cursor:pointer}
+.cj-dots button.on{background:var(--gold);color:#fff}
+.cj-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:10px 0;font-size:1.06rem;line-height:1.65}
+.cj-card h3{font-family:Lora,serif;font-size:1.45rem;margin:.1em 0 .5em;color:var(--acc)}
+.cj-card .ico{font-size:2rem}
+.cj-verse{background:#fffaf0;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0;font-family:Lora,serif}
+.cj-verse .ref{display:block;margin-top:4px;font-family:Inter;font-size:.85rem}
+.cj-verse button{background:none;border:0;color:var(--acc);font:600 .8rem Inter;cursor:pointer;padding:4px 0}
+.cj-pray{background:#f3f7f2;border:1px dashed #3d7a5a;border-radius:10px;padding:12px 16px;margin:12px 0;font-family:Lora,serif;font-style:italic}
+.cj-nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cj-faq summary{cursor:pointer;font-weight:600}
+.cj-faq p{margin:.6em 0 0}
+/* ===== Tarjetas ===== */
+.tc-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.tc-wrap{grid-template-columns:1fr}.tc-prev{order:-1}}
+#tarjetas label{display:block;font-size:.85rem;font-weight:600;color:var(--mut);margin:6px 0}
+#tarjetas input:not([type=checkbox]),#tarjetas select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:8px;font:400 .95rem Inter;color:var(--ink);background:#fff}
+#tarjetas textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.tc-chk{display:flex!important;align-items:center;gap:6px;cursor:pointer}
+.tc-opts{display:flex;flex-wrap:wrap;gap:6px}
+.tc-opts .gbtn{margin:0}
+.tc-sw{width:46px;height:46px;border-radius:10px;border:3px solid transparent;cursor:pointer}
+.tc-sw.on{border-color:var(--ink)}
+.tc-prev{position:sticky;top:8px}
+#tcCanvas{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);display:block;max-height:78vh;object-fit:contain}
+.cj-start{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#6e3a2c,#b8892f);color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 14px;cursor:pointer}
+.cj-start b{font-family:Lora,serif;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -122,12 +154,14 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
   <p>Comprender la Biblia: su estructura, a Jesucristo como tema central y el propósito de Dios para el hombre.</p>
   <nav id="nav">
     <button data-s="panorama" class="on">Panorama</button>
+    <button data-s="conoce">✝️ Conoce a Jesús</button>
     <button data-s="cristo">Jesucristo, tema central</button>
     <button data-s="libros">Los 66 libros</button>
     <button data-s="idiomas">Idiomas y palabras</button>
     <button data-s="juan">Estudios por libro</button>
     <button data-s="metodo">Cómo estudiar</button>
     <button data-s="taller">🎤 Taller de Prédicas</button>
+    <button data-s="tarjetas">🖼️ Tarjetas</button>
     <button data-s="juegos">Juegos</button>
     <button data-s="progreso">Mi progreso</button>
   </nav>
@@ -136,6 +170,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
 
 <!-- PANORAMA -->
 <section id="panorama" class="on">
+  <div class="cj-start" onclick="show('conoce')"><span style="font-size:2rem">✝️</span><div><b>¿Nuevo en la Biblia? Empieza aquí</b><br><span style="opacity:.9">Conoce a Jesús en 6 pasos sencillos →</span></div></div>
   <h2>La gran historia de la Biblia</h2>
   <p>La Biblia es una biblioteca de 66 libros (canon protestante) escrita a lo largo de siglos, pero con un solo hilo: Dios crea, el hombre se aparta, Dios redime por medio de Jesucristo y al final restaura todas las cosas.</p>
   <div class="story">
@@ -169,6 +204,76 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
   </div>
 </section>
 
+<!-- CONOCE A JESUS -->
+<section id="conoce">
+  <div class="cj-hero">
+    <div style="font-size:2.4rem">✝️</div>
+    <h2 style="color:#fff;margin:.2em 0">Conoce a Jesús</h2>
+    <p style="margin:0;opacity:.92">Una explicación sencilla, en 6 pasos, de quién es Jesús y por qué vino. Tómate tu tiempo; no hay apuro.</p>
+  </div>
+  <div class="cj-bar"><div id="cjBar"></div></div>
+  <div class="cj-dots" id="cjDots"></div>
+  <div id="cjStep"></div>
+  <div class="cj-nav">
+    <button class="gbtn sec" id="cjPrev" onclick="cjGo(-1)">◀ Anterior</button>
+    <button class="gbtn sec" onclick="cjAll()" id="cjAllBtn">Ver todo en una página</button>
+    <button class="gbtn" id="cjNext" onclick="cjGo(1)">Siguiente ▶</button>
+  </div>
+
+  <h3>Preguntas frecuentes</h3>
+  <details class="card cj-faq"><summary>¿Jesús existió de verdad?</summary><p>Sí. Además de los Evangelios, lo mencionan historiadores antiguos como Flavio Josefo y Tácito. La Biblia enseña algo más: que además de hombre, es el Hijo de Dios.</p></details>
+  <details class="card cj-faq"><summary>¿Tengo que cambiar primero para acercarme a Dios?</summary><p>No. Jesús invita a venir tal como estás: “Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar” <span class="ref">Mt 11:28</span>. Es Él quien transforma la vida.</p></details>
+  <details class="card cj-faq"><summary>¿Y si tengo dudas?</summary><p>Es normal tenerlas. Lee el Evangelio de Juan con calma y pregúntale a Dios con sinceridad. También puedes conversar con la persona que te compartió esta página.</p></details>
+  <details class="card cj-faq"><summary>¿Qué es la Biblia y por dónde empiezo?</summary><p>Es una colección de 66 libros que cuenta la historia de Dios con la humanidad, y su centro es Jesús. Para empezar, te recomendamos el Evangelio de Marcos (corto y directo) o el de Juan.</p></details>
+
+  <div class="card" style="text-align:center">
+    <p style="margin-top:0"><b>¿Te ayudó esta página?</b> Compártela con alguien que la necesite.</p>
+    <button class="gbtn" onclick="cjShare()">📤 Compartir “Conoce a Jesús”</button> <span id="cjShareMsg" class="mut"></span>
+  </div>
+  <p class="mut" style="text-align:center;font-size:.8rem">Versículos de la Reina-Valera 1909 (dominio público), con ortografía actualizada.</p>
+</section>
+
+<!-- TARJETAS -->
+<section id="tarjetas">
+  <h2>🖼️ Tarjetas para compartir</h2>
+  <p class="mut">Crea una imagen con un versículo para enviarla por WhatsApp o ponerla en tu estado.</p>
+  <div class="tc-wrap">
+    <div class="tc-ctrl">
+      <div class="card" style="margin-top:0">
+        <label>Versículo<select id="tcPre"></select></label>
+        <div id="tcBib" class="tp-row" style="display:none">
+          <label>Libro<select id="tcLib"></select></label>
+          <label>Cap.<select id="tcCap"></select></label>
+          <label>Desde<select id="tcV1"></select></label>
+          <label>Hasta<select id="tcV2"></select></label>
+        </div>
+        <label>Texto (puedes editarlo)<textarea id="tcTxt" style="min-height:110px"></textarea></label>
+        <label>Referencia<input id="tcRef"></label>
+        <label class="tc-chk"><input type="checkbox" id="tcMod" checked> Ortografía actual (á → a, fué → fue)</label>
+      </div>
+      <div class="card">
+        <label>Formato</label>
+        <div class="tc-opts" id="tcFmt">
+          <button class="gbtn" data-f="sq">⬛ Publicación (cuadrada)</button>
+          <button class="gbtn sec" data-f="st">📱 Estado (vertical)</button>
+        </div>
+        <label style="margin-top:10px">Diseño</label>
+        <div class="tc-opts" id="tcThemes"></div>
+        <label class="tc-chk"><input type="checkbox" id="tcLink" checked> Mostrar el enlace de la web</label>
+        <label>Tu nombre o iglesia (opcional)<input id="tcFirma" placeholder="Ej. Familia Temoche"></label>
+      </div>
+    </div>
+    <div class="tc-prev">
+      <canvas id="tcCanvas" width="1080" height="1080"></canvas>
+      <div style="text-align:center;margin-top:10px">
+        <button class="gbtn" onclick="tcDownload()">⬇️ Descargar imagen</button>
+        <button class="gbtn sec" id="tcShareBtn" onclick="tcShare()" style="display:none">📤 Compartir</button>
+        <div id="tcMsg" class="mut" style="margin-top:4px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CRISTO -->
 <section id="cristo">
   <h2>Jesucristo: el hilo que une toda la Biblia</h2>
@@ -196,6 +301,9 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
   </div>
   <h3>Significado de palabras clave</h3>
   <p class="mut">Toca una tarjeta para ver su origen.</p>
+  <div id="wLangs" style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0"><button class="gbtn" onclick="wFilter('',this)">Todas</button><button class="gbtn sec" onclick="wFilter('Hebreo',this)">Hebreo</button><button class="gbtn sec" onclick="wFilter('Arameo',this)">Arameo</button><button class="gbtn sec" onclick="wFilter('Griego',this)">Griego</button></div>
+  <input id="wBus" oninput="renderWords()" placeholder="Buscar palabra o significado…" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;margin:4px 0">
+  <p class="mut" id="wCount" style="margin:4px 0 8px"></p>
   <div class="grid" id="words"></div>
 </section>
 
@@ -409,9 +517,63 @@ const W=[
  ["Amor","Griego","agápē","Amor que se entrega por el bien del otro.","1 Co 13"],
  ["Paz","Hebreo","shalom","Más que ausencia de conflicto: plenitud, bienestar completo."],
  ["Amén","Hebreo","amén","“Así sea”, “es firme, verdadero”."],
- ["Aleluya","Hebreo","hallelu-Yah","“Alaben a Yah (Dios)”."]
+ ["Aleluya","Hebreo","hallelu-Yah","“Alaben a Yah (Dios)”."],
+ ["Elohim","Hebreo","Elohim","“Dios”. Es plural en hebreo, pero se usa para el único Dios verdadero.","Gn 1:1"],
+ ["Jehová / Yahveh","Hebreo","YHWH","El nombre propio de Dios, relacionado con “Yo soy el que soy”.","Éx 3:14-15"],
+ ["Adonai","Hebreo","Adonai","“Señor”, “mi Señor”. Título de respeto para Dios."],
+ ["El Shaddai","Hebreo","El Shaddai","“Dios Todopoderoso”.","Gn 17:1"],
+ ["Torá","Hebreo","torah","“Instrucción”, “enseñanza”. Se traduce “ley”; también nombra los cinco libros de Moisés."],
+ ["Misericordia","Hebreo","jésed","Amor leal y fiel; la bondad de Dios que no abandona su pacto.","Sal 136:1"],
+ ["Santo","Hebreo / Griego","qadosh / hágios","“Apartado”, separado para Dios.","1 P 1:16"],
+ ["Israel","Hebreo","Yisra-El","Nombre dado a Jacob después de luchar con el ángel; suele explicarse como “el que lucha con Dios”.","Gn 32:28"],
+ ["Belén","Hebreo","Bet-léjem","“Casa del pan”. Allí nació Jesús, el pan de vida.","Mi 5:2"],
+ ["Maná","Hebreo","man hu","Viene de la pregunta “¿Qué es esto?” que hizo el pueblo en el desierto.","Éx 16:15"],
+ ["Pascua","Hebreo","pésaj","“Pasar por alto”: el ángel pasó de largo las casas marcadas con la sangre.","Éx 12:13"],
+ ["Sábado","Hebreo","shabat","“Cesar”, “reposar”. El día de reposo.","Éx 20:8-11"],
+ ["Jubileo","Hebreo","yobel","“Cuerno de carnero”, con el que se anunciaba el año de libertad.","Lv 25:10"],
+ ["Seol","Hebreo","sheol","El lugar de los muertos en el Antiguo Testamento.","Sal 16:10"],
+ ["Satanás","Hebreo","satán","“Adversario”, “acusador”.","Job 1:6"],
+ ["Selah","Hebreo","selah","Palabra que aparece en los Salmos; su significado exacto es incierto. Muchos creen que era una pausa musical.","Sal 3:2"],
+ ["Hosanna","Hebreo","hoshía na","“Salva ahora”, “sálvanos, te rogamos”. Grito de la entrada triunfal.","Sal 118:25; Mr 11:9"],
+ ["Rabí","Hebreo / Arameo","rabbí","“Mi maestro”.","Jn 1:38"],
+ ["Abba","Arameo","abba","“Padre”, palabra de cercanía y confianza.","Mr 14:36; Ro 8:15"],
+ ["Maranata","Arameo","marana tha","“Señor nuestro, ven” o “el Señor viene”.","1 Co 16:22"],
+ ["Gólgota","Arameo","gulgolta","“Lugar de la Calavera”, donde crucificaron a Jesús.","Mr 15:22"],
+ ["Efata","Arameo","effatha","“Ábrete”. Lo dijo Jesús al sanar a un sordo.","Mr 7:34"],
+ ["Talita cumi","Arameo","talitha qumi","“Niña, a ti te digo, levántate”.","Mr 5:41"],
+ ["Elí, Elí, ¿lama sabactani?","Arameo","eli eli lema sabachthani","“Dios mío, Dios mío, ¿por qué me has desamparado?”. Palabras de Jesús en la cruz, del Salmo 22.","Mt 27:46; Sal 22:1"],
+ ["Mamón","Arameo","mamona","“Riquezas”, el dinero visto como un señor que compite con Dios.","Mt 6:24"],
+ ["Señor","Griego","kýrios","“Señor”, “dueño”. Los primeros cristianos confesaban: Jesús es el Señor.","Fil 2:11"],
+ ["Arrepentimiento","Griego","metánoia","“Cambio de mente”: un giro en la forma de pensar y vivir.","Mr 1:15"],
+ ["Comunión","Griego","koinonía","“Participación”, “tener en común”.","Hch 2:42"],
+ ["Consolador","Griego","paráklētos","“El que es llamado al lado” para ayudar. Así llama Jesús al Espíritu Santo.","Jn 14:16"],
+ ["Bautismo","Griego","báptisma","Del verbo baptízō: “sumergir”.","Mt 28:19"],
+ ["Discípulo","Griego","mathētḗs","“Aprendiz”, “alumno” que sigue a su maestro.","Mt 28:19"],
+ ["Diácono","Griego","diákonos","“Servidor”.","Fil 1:1"],
+ ["Obispo","Griego","epískopos","“Supervisor”, el que cuida desde arriba.","1 Ti 3:1"],
+ ["Anciano / presbítero","Griego","presbýteros","“Anciano”, líder maduro de la iglesia.","Tit 1:5"],
+ ["Ángel","Hebreo / Griego","malaj / ángelos","“Mensajero”.","He 1:14"],
+ ["Profeta","Hebreo / Griego","nabí / prophḗtēs","“El que habla en nombre de otro”: vocero de Dios."],
+ ["Diablo","Griego","diábolos","“Calumniador”, “acusador”.","Ap 12:9-10"],
+ ["Redención","Griego","apolýtrōsis","Liberación mediante el pago de un rescate.","Ef 1:7"],
+ ["Justificación","Griego","dikaíōsis","Del verbo dikaióō: “declarar justo”.","Ro 5:1"],
+ ["Bienaventurado","Griego","makários","“Dichoso”, “feliz”.","Mt 5:3"],
+ ["Hipócrita","Griego","hypokritḗs","“Actor de teatro”: alguien que actúa un papel.","Mt 6:2"],
+ ["Cruz","Griego","staurós","Madero donde se ejecutaba a los condenados; Jesús murió en una.","1 Co 1:18"],
+ ["Pentecostés","Griego","pentēkostḗ","“Quincuagésimo”: la fiesta 50 días después de la Pascua.","Hch 2:1"],
+ ["Sinagoga","Griego","synagōgḗ","“Reunión”, lugar donde los judíos se reunían a leer las Escrituras.","Lc 4:16"],
+ ["Hades","Griego","hádēs","El lugar de los muertos; equivale al Seol hebreo.","Ap 1:18"],
+ ["Paraíso","Griego (del persa)","parádeisos","“Jardín cercado”.","Lc 23:43"],
+ ["Alfa y Omega","Griego","alfa / ōmega","La primera y la última letra del alfabeto griego: el principio y el fin.","Ap 22:13"],
+ ["Epístola","Griego","epistolḗ","“Carta”.","2 P 3:16"]
 ];
-$('words').innerHTML=W.map((w,i)=>`<div class="card" style="cursor:pointer;margin:0" onclick="wordInfo(${i})"><b style="font-family:Lora,serif;font-size:1.1rem">${w[0]}</b><br><span class="mut">${w[1]}: <i>${w[2]}</i></span></div>`).join('');
+let wLang='';
+function wNorm(x){return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function renderWords(){const q=wNorm($('wBus').value);const L=W.map((w,i)=>[w,i]).filter(([w])=>(!wLang||w[1].includes(wLang))&&(!q||wNorm(w.join(' ')).includes(q)));
+ $('wCount').textContent=L.length+' de '+W.length+' palabras';
+ $('words').innerHTML=L.length?L.map(([w,i])=>`<div class="card" style="cursor:pointer;margin:0" onclick="wordInfo(${i})"><b style="font-family:Lora,serif;font-size:1.1rem">${w[0]}</b><br><span class="mut">${w[1]}: <i>${w[2]}</i></span></div>`).join(''):'<p class="mut">No hay coincidencias.</p>'}
+function wFilter(l,btn){wLang=l;document.querySelectorAll('#wLangs button').forEach(b=>b.classList.toggle('sec',b!==btn));renderWords()}
+renderWords();
 function wordInfo(i){const w=W[i];modal(`<h3 style="margin-top:0">${w[0]}</h3><p><b>${w[1]}:</b> <i>${w[2]}</i></p><p>${w[3]}</p>${w[4]?`<p>Ver <span class="ref">${w[4]}</span></p>`:''}`)}
 const ETI={"Génesis":"Griego: “origen”, “principio”.","Proverbios":"Del latín proverbium; en hebreo Mishlé: “dichos”, “comparaciones”.","Éxodo":"Griego: “salida” (de Egipto).","Levítico":"Latín/griego: relativo a los levitas (sacerdocio y culto).","Números":"Por los censos del pueblo.","Deuteronomio":"Griego: “segunda ley” (repetición de la ley).","Salmos":"Griego psalmoí: cantos acompañados con instrumento de cuerda.","Eclesiastés":"Del hebreo Qohélet: “el que convoca a la asamblea”, “predicador”.","Hechos":"Los hechos de los apóstoles.","Apocalipsis":"Griego apokálypsis: “revelación”, “quitar el velo”."};
 
@@ -918,6 +1080,127 @@ function eFull(){const el=$('ensayo');try{if(!document.fullscreenElement)(el.req
 function eClose(){E.run=false;clearInterval(E.iv);$('ensayo').style.display='none';document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 document.addEventListener('keydown',e=>{if($('ensayo').style.display!=='flex')return;if(e.key==='ArrowRight'||e.key==='PageDown'){eGo(1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){eGo(-1);e.preventDefault()}else if(e.key===' '){eToggle();e.preventDefault()}else if(e.key==='Escape'&&!document.fullscreenElement)eClose()});
 if(location.hash==='#taller')tpInit();
+
+
+// ===== CONOCE A JESÚS =====
+const MODW={'á':'a','Á':'A','fué':'fue','Fué':'Fue','fuí':'fui','dió':'dio','vió':'vio','dióles':'dioles','destituídos':'destituidos','oir':'oír'};
+const modern=t=>String(t).replace(/[A-Za-zÁÉÍÓÚáéíóúÑñüÜ]+/g,w=>MODW[w]??w);
+const CJ=[
+ {i:'💛',t:'Dios te ama',b:'No eres un accidente. Dios te creó, te conoce por nombre y te ama tal como eres. Su deseo es tener una relación cercana contigo.',v:[['Juan 3:16','Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.'],['Jeremías 29:11','Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.']]},
+ {i:'💔',t:'Algo nos separa de Dios',b:'Todos hemos fallado: mentiras, orgullo, egoísmo, cosas que lastiman a otros y a nosotros mismos. La Biblia lo llama pecado, y dice que nos aleja de Dios. Ningún esfuerzo propio alcanza para cerrar esa distancia.',v:[['Romanos 3:23','Por cuanto todos pecaron, y están destituídos de la gloria de Dios;'],['Isaías 59:2','Mas vuestras iniquidades han hecho división entre vosotros y vuestro Dios, y vuestros pecados han hecho ocultar su rostro de vosotros, para no oir.']]},
+ {i:'✝️',t:'Jesús vino a buscarte',b:'Jesús es el Hijo de Dios que se hizo hombre. Vivió sin pecado, murió en la cruz en nuestro lugar y resucitó al tercer día. Hizo por nosotros lo que nosotros no podíamos hacer.',v:[['Lucas 19:10','Porque el Hijo del hombre vino á buscar y á salvar lo que se había perdido.'],['Romanos 5:8','Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros.'],['1 Corintios 15:3-4','Que Cristo fué muerto por nuestros pecados, conforme á las Escrituras; y que fué sepultado, y que resucitó al tercer día, conforme á las Escrituras.']]},
+ {i:'🎁',t:'La salvación es un regalo',b:'No se gana con buenas obras, ni con religión, ni portándose bien. Es un regalo de Dios que se recibe por fe: confiando en lo que Jesús ya hizo por ti.',v:[['Efesios 2:8-9','Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios: No por obras, para que nadie se gloríe.'],['Romanos 6:23','Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.']]},
+ {i:'🚪',t:'Puedes responderle hoy',b:'Jesús no obliga a nadie: toca a la puerta de tu corazón. Recibirlo es reconocer que lo necesitas, creer en Él y entregarle tu vida.',v:[['Apocalipsis 3:20','He aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo.'],['Juan 1:12','Mas á todos los que le recibieron, dióles potestad de ser hechos hijos de Dios, á los que creen en su nombre:'],['Romanos 10:9','Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.']],
+  pray:'Señor Jesús, reconozco que te necesito. Gracias por amarme y por morir en la cruz por mis pecados. Creo que resucitaste. Hoy te abro mi corazón: perdóname y guía mi vida. Amén.'},
+ {i:'🌱',t:'¿Y ahora qué?',b:'Seguir a Jesús es un camino que se recorre paso a paso. Estos son buenos primeros pasos:',v:[['2 Corintios 5:17','De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.']],next:true}
+];
+let cjI=0,cjShowAll=false;
+function cjCard(s,i){return `<div class="cj-card"><div class="ico">${s.i}</div><span class="mut">Paso ${i+1} de ${CJ.length}</span><h3>${s.t}</h3><p>${s.b}</p>
+ ${s.v.map(([r,t])=>`<div class="cj-verse">“${esc(modern(t).replace(/[:;]$/,'.'))}”<span class="ref">${r} <button onclick="tcFrom(${JSON.stringify(r).replace(/"/g,'&quot;')},${JSON.stringify(t).replace(/"/g,'&quot;')})">🖼️ Hacer tarjeta</button></span></div>`).join('')}
+ ${s.pray?`<p>Si quieres, puedes hablarle a Dios ahora mismo, con tus propias palabras. Por ejemplo:</p><div class="cj-pray">${s.pray}</div><p class="mut" style="font-size:.9rem">No son palabras mágicas: lo que Dios mira es la sinceridad de tu corazón.</p>`:''}
+ ${s.next?`<ul style="padding-left:20px"><li><b>Lee la Biblia:</b> empieza por el Evangelio de Marcos o el de Juan. <a href="#" onclick="openStudy('Marcos');return false">Estudio de Marcos</a> · <a href="#" onclick="openStudy('Juan');return false">Estudio de Juan</a></li><li><b>Habla con Dios cada día</b>, con sencillez, como hablas con un amigo.</li><li><b>Busca una iglesia</b> donde se enseñe la Biblia y puedas crecer con otros.</li><li><b>Cuéntale a quien te compartió esta página.</b> Le dará mucha alegría acompañarte.</li></ul>
+ <div style="text-align:center;margin-top:10px"><button class="gbtn" onclick="cjDecision(this)">🙏 Hoy tomé una decisión</button></div><div id="cjDec"></div>`:''}</div>`}
+function cjDraw(){const bar=$('cjBar');if(cjShowAll){$('cjStep').innerHTML=CJ.map(cjCard).join('');bar.style.width='100%';$('cjDots').innerHTML='';$('cjPrev').style.visibility=$('cjNext').style.visibility='hidden';$('cjAllBtn').textContent='Ver paso a paso';return}
+ $('cjStep').innerHTML=cjCard(CJ[cjI],cjI);bar.style.width=((cjI+1)/CJ.length*100)+'%';
+ $('cjDots').innerHTML=CJ.map((s,i)=>`<button class="${i===cjI?'on':''}" onclick="cjI=${i};cjDraw()" title="${s.t}">${i+1}</button>`).join('');
+ $('cjPrev').style.visibility=cjI?'visible':'hidden';$('cjNext').style.visibility=cjI<CJ.length-1?'visible':'hidden';$('cjAllBtn').textContent='Ver todo en una página';
+ try{const d=localStorage.getItem('cjDecision');if(d&&$('cjDec'))$('cjDec').innerHTML=cjDecMsg(d)}catch(e){}}
+function cjGo(d){cjI=Math.max(0,Math.min(CJ.length-1,cjI+d));cjDraw();$('conoce').scrollIntoView({behavior:'smooth'})}
+function cjAll(){cjShowAll=!cjShowAll;cjDraw()}
+const cjDecMsg=d=>`<div class="cj-verse" style="text-align:center;margin-top:12px">🎉 <b>¡Bienvenido a la familia de Dios!</b><br>Anotamos este día: <b>${esc(d)}</b>. Cuéntaselo a alguien de confianza y sigue con el primer paso: leer el Evangelio de Marcos.</div>`;
+function cjDecision(btn){const d=new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});try{localStorage.setItem('cjDecision',d)}catch(e){}$('cjDec').innerHTML=cjDecMsg(d)}
+function cjShare(){const url=location.origin+location.pathname+'#conoce',txt='Te comparto una explicación sencilla de quién es Jesús:';
+ if(navigator.share){navigator.share({title:'Conoce a Jesús',text:txt,url}).catch(()=>{});return}
+ copyText(txt+' '+url,$('cjShareMsg'))}
+cjDraw();
+
+// ===== TARJETAS =====
+const TC_PRE=[
+ ['Juan 3:16','Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.'],
+ ['Salmos 23:1','Jehová es mi pastor; nada me faltará.'],
+ ['Filipenses 4:13','Todo lo puedo en Cristo que me fortalece.'],
+ ['Juan 14:6','Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.'],
+ ['Mateo 11:28','Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.'],
+ ['Isaías 41:10','No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.'],
+ ['Proverbios 3:5-6','Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.'],
+ ['Jeremías 29:11','Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.'],
+ ['Salmos 46:1','Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.'],
+ ['Romanos 8:28','Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados.'],
+ ['Lamentaciones 3:22-23','Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.'],
+ ['Josué 1:9','Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres.'],
+ ['Mateo 6:33','Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.'],
+ ['2 Corintios 5:17','De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.'],
+ ['Salmos 119:105','Lámpara es á mis pies tu palabra, y lumbrera á mi camino.'],
+ ['1 Pedro 5:7','Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.'],
+ ['Isaías 40:31','Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.'],
+ ['1 Juan 4:19','Nosotros le amamos á él, porque él nos amó primero.'],
+ ['Juan 10:10','El ladrón no viene sino para hurtar, y matar, y destruir: yo he venido para que tengan vida, y para que la tengan en abundancia.'],
+ ['Romanos 5:8','Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros.']
+];
+const TC_TH=[
+ {n:'Amanecer',bg:['#f6a65b','#d9576b'],fg:'#ffffff',ac:'#fff3d6'},
+ {n:'Cielo',bg:['#5aa9e6','#2b4c9b'],fg:'#ffffff',ac:'#dff1ff'},
+ {n:'Noche',bg:['#1b1f3b','#3b2a5c'],fg:'#fdf6e3',ac:'#f0c869',stars:true},
+ {n:'Olivo',bg:['#7d9a5a','#3d5a3a'],fg:'#ffffff',ac:'#f1f5df'},
+ {n:'Pergamino',bg:['#fbf3e2','#ead6b2'],fg:'#4a2e22',ac:'#8a3b2e'},
+ {n:'Vino',bg:['#6e3a2c','#3a2a22'],fg:'#fbeee0',ac:'#d9a85a'}
+];
+let TC={fmt:'sq',th:0,ready:false};
+function tcInit(){if(TC.ready)return;TC.ready=true;
+ $('tcPre').innerHTML=TC_PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="bib">📖 Elegir otro de la Biblia…</option>';
+ $('tcThemes').innerHTML=TC_TH.map((t,i)=>`<button class="tc-sw ${i===TC.th?'on':''}" title="${t.n}" style="background:linear-gradient(135deg,${t.bg[0]},${t.bg[1]})" onclick="TC.th=${i};document.querySelectorAll('.tc-sw').forEach((b,j)=>b.classList.toggle('on',j===${i}));tcDraw()"></button>`).join('');
+ tcSetPre(0);
+ const f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('500 60px Lora'),document.fonts.load('italic 500 60px Lora'),document.fonts.load('700 30px Inter')]).catch(()=>{}):Promise.resolve();
+ f.then(tcDraw);
+ try{const tf=new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[tf]}))$('tcShareBtn').style.display='inline-block'}catch(e){}}
+function tcSetPre(i){$('tcPre').value=i;$('tcBib').style.display='none';$('tcRef').value=TC_PRE[i][0];$('tcTxt').dataset.raw=TC_PRE[i][1];tcApplyMod();}
+function tcApplyMod(){const raw=$('tcTxt').dataset.raw||$('tcTxt').value;$('tcTxt').value=$('tcMod').checked?modern(raw):raw;tcDraw()}
+$('tcPre').onchange=e=>{const v=e.target.value;if(v==='bib'){$('tcBib').style.display='flex';tcBibInit()}else tcSetPre(+v)};
+$('tcMod').onchange=tcApplyMod;
+$('tcTxt').oninput=()=>{$('tcTxt').dataset.raw=$('tcTxt').value;tcDraw()};
+['tcRef','tcFirma'].forEach(id=>$(id).oninput=tcDraw);$('tcLink').onchange=tcDraw;
+document.querySelectorAll('#tcFmt button').forEach(b=>b.onclick=()=>{TC.fmt=b.dataset.f;document.querySelectorAll('#tcFmt button').forEach(x=>x.classList.toggle('sec',x!==b));tcDraw()});
+let tcRefB={b:42,c:3,v1:16,v2:16};
+function tcBibInit(){$('tcMsg').textContent='Cargando la Biblia…';loadBible().then(()=>{$('tcMsg').textContent='';$('tcLib').innerHTML=BIB.n.map((n,i)=>`<option value="${i}" ${i==tcRefB.b?'selected':''}>${n}</option>`).join('');tcBibSel()}).catch(()=>$('tcMsg').textContent='No se pudo cargar el texto bíblico.')}
+function tcBibSel(){const r=tcRefB,nc=BIB.c[r.b].length;if(r.c>nc)r.c=1;const nv=BIB.c[r.b][r.c-1].length;if(r.v1>nv)r.v1=1;if(r.v2<r.v1||r.v2>nv)r.v2=r.v1;if(r.v2-r.v1>5)r.v2=r.v1+5;
+ $('tcCap').innerHTML=opts(nc,r.c);$('tcV1').innerHTML=opts(nv,r.v1);$('tcV2').innerHTML=opts(Math.min(6,nv-r.v1+1),r.v2,r.v1);
+ $('tcRef').value=`${BIB.n[r.b]} ${r.c}:${r.v1}${r.v2>r.v1?'-'+r.v2:''}`;const vs=BIB.c[r.b][r.c-1].slice(r.v1-1,r.v2);vs[0]=tcClean(vs[0],BIB.n[r.b]);$('tcTxt').dataset.raw=vs.join(' ');tcApplyMod()}
+function tcClean(t,book){if(book==='Salmos'){const m=t.match(/^(.+?[.:])\s+([A-ZÁÉÍÓÚÑ]{2,}\b.*)$/);if(m)t=m[2]}return t.replace(/^([A-ZÁÉÍÓÚÑ])([A-ZÁÉÍÓÚÑ]+)(?![a-záéíóúñ])/,(a,b,c)=>b+c.toLowerCase())}
+$('tcLib').onchange=e=>{tcRefB={b:+e.target.value,c:1,v1:1,v2:1};tcBibSel()};
+$('tcCap').onchange=e=>{Object.assign(tcRefB,{c:+e.target.value,v1:1,v2:1});tcBibSel()};
+$('tcV1').onchange=e=>{tcRefB.v1=+e.target.value;tcRefB.v2=Math.max(tcRefB.v2,tcRefB.v1);tcBibSel()};
+$('tcV2').onchange=e=>{tcRefB.v2=+e.target.value;tcBibSel()};
+function tcFrom(ref,txt){show('tarjetas');tcInit();$('tcPre').value='';$('tcBib').style.display='none';$('tcRef').value=ref;$('tcTxt').dataset.raw=txt;tcApplyMod();window.scrollTo({top:0,behavior:'smooth'})}
+function tcWrap(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);return lines}
+function tcDraw(){const c=$('tcCanvas'),W=1080,H=TC.fmt==='st'?1920:1080;if(c.height!==H)c.height=H;c.width=W;const x=c.getContext('2d'),t=TC_TH[TC.th];
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(t.stars){let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;x.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<140;i++){x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}}
+ // luz suave
+ const rg=x.createRadialGradient(W*.8,H*.12,10,W*.8,H*.12,W*.7);rg.addColorStop(0,'rgba(255,255,255,.18)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ const pad=110,maxW=W-pad*2,txt=($('tcTxt').value||'').trim(),ref=($('tcRef').value||'').trim();
+ // comillas decorativas
+ x.fillStyle=t.ac;x.globalAlpha=.25;x.font='500 300px Lora, Georgia, serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText('“',pad-30,(TC.fmt==='st'?560:330));x.globalAlpha=1;
+ // ajustar tamaño de letra
+ const firma=($('tcFirma').value||'').trim(),showLink=$('tcLink').checked;
+ const footH=60+(showLink?46:0)+(firma?50:0),refH=150;
+ const top=TC.fmt==='st'?420:150,footTop=H-footH-(TC.fmt==='st'?220:20),avail=footTop-top-refH;let fs=TC.fmt==='st'?84:76,lines,lh;
+ for(;fs>=28;fs-=2){x.font=`italic 500 ${fs}px Lora, Georgia, serif`;lines=tcWrap(x,txt,maxW);lh=fs*1.38;if(lines.length*lh<=avail)break}
+ const blockH=lines.length*lh+refH;let y=top+Math.max(0,(footTop-top-blockH)/2)+fs;x.fillStyle=t.fg;x.textAlign='center';
+ x.shadowColor='rgba(0,0,0,'+(t.n==='Pergamino'?0:.25)+')';x.shadowBlur=12;
+ lines.forEach(l=>{x.fillText(l,W/2,y);y+=lh});x.shadowBlur=0;
+ y=y-lh+fs*.45+40;x.fillStyle=t.ac;x.fillRect(W/2-60,y,120,5);
+ x.font='700 40px Inter, Arial, sans-serif';x.fillStyle=t.fg;x.fillText(ref.toUpperCase(),W/2,y+62);
+ x.font='500 26px Inter, Arial, sans-serif';x.globalAlpha=.8;x.fillText('Reina-Valera 1909',W/2,y+100);x.globalAlpha=1;
+ // pie
+ let fy=H-60;x.font='600 28px Inter, Arial, sans-serif';x.fillStyle=t.fg;x.globalAlpha=.85;
+ if(showLink){x.fillText('📖 estudio-biblico-alpha.vercel.app',W/2,fy);fy-=50}
+ if(firma){x.font='600 32px Inter, Arial, sans-serif';x.fillText(firma,W/2,fy)}x.globalAlpha=1}
+function tcBlob(){return new Promise(r=>$('tcCanvas').toBlob(r,'image/png'))}
+const tcName=()=>'versiculo-'+(($('tcRef').value||'biblia').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))+'.png';
+function tcDownload(){tcBlob().then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=tcName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);$('tcMsg').textContent='✓ Imagen descargada. Búscala en tus descargas o galería.'})}
+function tcShare(){tcBlob().then(b=>{const f=new File([b],tcName(),{type:'image/png'});navigator.share({files:[f],text:$('tcRef').value}).catch(()=>{})})}
+document.querySelector('[data-s="tarjetas"]').addEventListener('click',tcInit);
+if(location.hash==='#tarjetas')tcInit();
 
 </script>
 </body>
