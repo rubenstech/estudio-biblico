@@ -17,6 +17,10 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#3a2a22">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudio Bíblico">
 
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -167,7 +171,7 @@ textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8
 </head>
 <body>
 <header>
-  <h1>📖 Estudio Bíblico Interactivo</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>📖 Estudio Bíblico Interactivo</h1><button id="instBtn" onclick="appInstall()" style="display:none;background:#d9a85a;color:#3a2a22;border:0;border-radius:20px;padding:8px 16px;font:700 .9rem Inter;cursor:pointer">📲 Instalar app</button></div>
   <p>Comprender la Biblia: su estructura, a Jesucristo como tema central y el propósito de Dios para el hombre.</p>
   <nav id="nav">
     <button data-s="panorama" class="on">Panorama</button>
@@ -1286,6 +1290,18 @@ function ayShare(k){const a=AY.find(x=>x.k===k);const url=location.origin+locati
  const txt=`${a.i} ${a.t}\n\n`+a.v.map(([r,t])=>`“${modern(t).replace(/[:;,]\s*$/,'.')}” (${r})`).join('\n\n')+`\n\nMás palabras de aliento: ${url}`;
  if(navigator.share){navigator.share({title:a.t,text:txt}).catch(()=>{});return}copyText(txt,$('ayMsg'))}
 $('ayBus').addEventListener('input',ayList);ayList();
+
+
+// ===== APP INSTALABLE =====
+let deferredInstall=null;
+const isStandalone=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!isStandalone())$('instBtn').style.display='inline-block'});
+window.addEventListener('appinstalled',()=>{$('instBtn').style.display='none';deferredInstall=null});
+if(isIOS&&!isStandalone())$('instBtn').style.display='inline-block';
+function appInstall(){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;$('instBtn').style.display='none'});return}
+ modal(`<h3 style="margin-top:0">📲 Instalar en tu celular</h3>${isIOS?'<p><b>En iPhone (Safari):</b></p><ol><li>Toca el botón <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elige <b>“Agregar a inicio”</b>.</li><li>Toca <b>Agregar</b>.</li></ol>':'<p><b>En Android (Chrome):</b></p><ol><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Elige <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.</li></ol>'}<p class="mut">La app se actualiza sola cada vez que la abres con internet, y sin señal muestra la última versión guardada.</p>`)}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 </script>
 </body>
